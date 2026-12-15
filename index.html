@@ -1071,55 +1071,111 @@ function updateMapLinks(menuName) {
   mapButtons.hidden = false;
 }
 
-naverMap.addEventListener("click",event => {
-  if (!selectedMenuName) {
-    event.preventDefault();
-    alert("먼저 룰렛을 돌려주세요.");
-    return;
-  }
 /* ==========================================
-   주변 맛집 찾기
+   GPS 기반 주변 맛집 찾기
 ========================================== */
 
 nearbyMap.addEventListener("click", event => {
 
-  const location = locationInput.value.trim();
+  event.preventDefault();
 
-  if (!location) {
+  /* GPS 지원 여부 확인 */
 
-    event.preventDefault();
+  if (!navigator.geolocation) {
 
-    alert("내 위치를 입력해 주세요.");
-
-    locationInput.focus();
+    alert(
+      "현재 브라우저에서는 위치 확인 기능을 지원하지 않습니다."
+    );
 
     return;
   }
 
-  const query = location + " 주변 맛집";
+  /* 버튼 중복 클릭 방지 */
 
-  const encoded = encodeURIComponent(query);
+  nearbyMap.style.pointerEvents = "none";
 
-  nearbyMap.href =
-    "https://map.naver.com/p/search/" + encoded;
+  nearbyMap.textContent = "📍 위치 확인 중...";
 
-});
-  
-  const location = locationInput.value.trim();
+  /* 현재 위치 가져오기 */
 
-  if (!location) {
-    event.preventDefault();
-    alert("내 위치를 입력해 주세요.");
-    locationInput.focus();
-    return;
-  }
+  navigator.geolocation.getCurrentPosition(
 
-  const query =
-    `${location} ${selectedMenuName} 맛집`;
+    function(position) {
 
-  naverMap.href =
-    "https://map.naver.com/p/search/" +
-    encodeURIComponent(query);
+      const latitude =
+        position.coords.latitude;
+
+      const longitude =
+        position.coords.longitude;
+
+      /* GPS 좌표를 이용한 네이버 지도 이동 */
+
+      const mapUrl =
+        "https://map.naver.com/p?c=" +
+        longitude + "," +
+        latitude +
+        ",15,0,0,0,dh";
+
+      /* 지도 열기 */
+
+      window.open(
+        mapUrl,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      /* 버튼 복구 */
+
+      nearbyMap.textContent =
+        "📍 주변 맛집 찾기";
+
+      nearbyMap.style.pointerEvents = "auto";
+
+    },
+
+    function(error) {
+
+      let message = "";
+
+      switch(error.code) {
+
+        case 1:
+          message =
+            "위치 접근 권한이 거부되었습니다.\n브라우저에서 위치 권한을 허용해 주세요.";
+          break;
+
+        case 2:
+          message =
+            "현재 위치를 확인할 수 없습니다.";
+          break;
+
+        case 3:
+          message =
+            "위치 확인 시간이 초과되었습니다.";
+          break;
+
+        default:
+          message =
+            "위치를 가져오는 중 오류가 발생했습니다.";
+      }
+
+      alert(message);
+
+      nearbyMap.textContent =
+        "📍 주변 맛집 찾기";
+
+      nearbyMap.style.pointerEvents = "auto";
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0
+    }
+
+  );
+
 });
 
 /* ==========================================
