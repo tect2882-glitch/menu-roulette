@@ -293,6 +293,123 @@ canvas {
     gap: 15px;
   }
 }
+  /* =====================================
+   식사비 계산기 디자인
+===================================== */
+
+.calculator-section {
+  margin-*op: 35px;
+  padding-top: 25px;
+  b*rder-top: 1px solid #e2e8f0;
+}
+
+.c*lculator-grid {
+  display: grid;
+ *grid-template-columns: repeat(2, m*nmax(0, 1fr));
+  gap: 20px;
+  marg*n-top: 20px;
+}
+
+.calculator-card {*  min-width: 0;
+  padding: 20px 15*x;
+  background: #f8fafc;
+  border* 1px solid #e2e8f0;
+  border-radiu*: 15px;
+}
+
+.calculator-card h3 {
+ *color: #1f3a5f;
+  font-size: 18px;*  margin: 0 0 20px;
+}
+
+.calculator*card label {
+  display: block;
+  m*rgin: 15px 0 8px;
+  text-align: le*t;
+  font-size: 14px;
+  font-weigh*: bold;
+  color: #334155;
+}
+
+.calc*lator-card input {
+  width: 100%;
+* min-width: 0;
+  padding: 13px;
+  *order: 1px solid #cbd5e1;
+  border*radius: 10px;
+  font-size: 16px;
+ *font-family: inherit;
+}
+
+.calc-btn*{
+  width: 100%;
+  margin: 20px 0 *0px;
+  background: #2563eb;
+  colo*: white;
+  font-weight: bold;
+}
+
+.*alc-result {
+  margin-top: 15px;
+ *padding: 15px 10px;
+  background: *eff6ff;
+  border-radius: 10px;
+  c*lor: #1f3a5f;
+  font-size: 16px;
+ *font-weight: bold;
+  line-height: *.6;
+}
+
+.calc-display {
+  text-alig*: right;
+  font-size: 24px !import*nt;
+  font-weight: bold;
+  backgro*nd: white;
+  color: #1e293b;
+}
+
+.c*lc-keypad {
+  display: grid;
+  gri*-template-columns: repeat(4, minma*(0, 1fr));
+  gap: 8px;
+  margin-to*: 15px;
+}
+
+.calc-keypad button {
+ *min-width: 0;
+  margin: 0;
+  paddi*g: 14px 4px;
+  background: #e2e8f0*
+  color: #1e293b;
+  font-size: 17*x;
+  font-weight: bold;
+}
+
+.calc-k*ypad button.operator {
+  backgroun*: #dbeafe;
+  color: #1d4ed8;
+}
+
+.c*lc-keypad button.clear {
+  backgro*nd: #fee2e2;
+  color: #b91c1c;
+}
+
+*calc-keypad button.equals {
+  grid*column: span 2;
+  background: #256*eb;
+  color: white;
+}
+
+.calc-keypa* button:hover {
+  filter: brightne*s(0.95);
+}
+
+@media (max-width: 600*x) {
+  .calculator-grid {
+    grid*template-columns: 1fr;
+  }
+}
 </style>
 </head>
 
@@ -512,6 +629,110 @@ canvas {
   </button>
 </section>
 
+  <!-- =====================================
+     식사비 계산기
+===================================== -->
+
+<section id="calculatorSection" class="calculator-section">
+
+  <h2>💰 식사비 계산기</h2>
+
+  <div class="calculator-grid">
+
+    <!-- N분의 1 계산기 -->
+
+    <div class="calculator-card">
+
+      <h3>🧾 N분의 1 계산기</h3>
+
+      <label for="totalAmount">
+        총 식사 금액 (원)
+      </label>
+
+      <input
+        type="number"
+        id="totalAmount"
+        placeholder="예: 50000"
+        min="0"
+        step="1"
+      >
+
+      <label for="peopleCount">
+        인원수 (명)
+      </label>
+
+      <input
+        type="number"
+        id="peopleCount"
+        placeholder="예: 4"
+        min="1"
+        step="1"
+      >
+
+      <button
+        id="splitCalculateBtn"
+        class="calc-btn"
+        type="button">
+        💰 계산하기
+      </button>
+
+      <div
+        id="splitResult"
+        class="calc-result"
+        aria-live="polite">
+        1인당 금액이 표시됩니다.
+      </div>
+
+    </div>
+
+    <!-- 일반 계산기 -->
+
+    <div class="calculator-card">
+
+      <h3>🧮 일반 계산기</h3>
+
+      <input
+        type="text"
+        id="calcDisplay"
+        class="calc-display"
+        value="0"
+        readonly
+        aria-label="계산 결과"
+      >
+
+      <div class="calc-keypad">
+
+        <button type="button" data-calc="C" class="clear">C</button>
+        <button type="button" data-calc="back">⌫</button>
+        <button type="button" data-calc="%" class="operator">%</button>
+        <button type="button" data-calc="/" class="operator">÷</button>
+
+        <button type="button" data-calc="7">7</button>
+        <button type="button" data-calc="8">8</button>
+        <button type="button" data-calc="9">9</button>
+        <button type="button" data-calc="*" class="operator">×</button>
+
+        <button type="button" data-calc="4">4</button>
+        <button type="button" data-calc="5">5</button>
+        <button type="button" data-calc="6">6</button>
+        <button type="button" data-calc="-" class="operator">−</button>
+
+        <button type="button" data-calc="1">1</button>
+        <button type="button" data-calc="2">2</button>
+        <button type="button" data-calc="3">3</button>
+        <button type="button" data-calc="+" class="operator">+</button>
+
+        <button type="button" data-calc="0">0</button>
+        <button type="button" data-calc=".">.</button>
+        <button type="button" data-calc="=" class="equals">=</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 <footer id="rouletteFooter" class="footer">
   Dinner Roulette
 </footer>
