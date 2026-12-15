@@ -2221,7 +2221,37 @@ goRouletteBtn.addEventListener("click", () => {
 
 });
 
-/* =============================
+/* ==========================================
+   메뉴 관리로 돌아가기 버튼
+========================================== */
+
+goHomeBtn.addEventListener("click", () => {
+
+  /* 현재 룰렛 화면인지 확인 */
+  if (currentPage !== "roulette") {
+    return;
+  }
+
+  /* 브라우저 방문 기록이 룰렛 상태라면 뒤로 이동 */
+  if (history.state?.page === "roulette") {
+
+    history.back();
+
+  } else {
+
+    /* 방문 기록이 없는 경우 직접 첫 페이지 표시 */
+    history.replaceState(
+      { page: "home" },
+      "",
+      window.location.pathname + window.location.search
+    );
+
+    showPage("home");
+
+  }
+
+});
+  
 /* ==========================================
    14. 룰렛 회전
 ========================================== */
