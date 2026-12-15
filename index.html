@@ -326,6 +326,36 @@ canvas {
     scroll-behavior: auto !important;
   }
 }
+  /* 내 위치 입력 영역 */
+
+.location-section {
+  max-width: 420px;
+  margin: 20px auto;
+  text-align: left;
+}
+
+.location-section label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.location-section input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.location-section input:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+
 </style>
 </head>
 
@@ -452,33 +482,53 @@ canvas {
 
   </section>
 
-  <section class="map-section">
+  <!-- 내 주변 맛집 검색 -->
 
-    <h2>📍 내 주변 맛집</h2>
+<section class="map-section">
 
-    <p class="subtitle">
-      당첨된 메뉴를 지도에서 검색해 보세요!
-    </p>
+  <h2>📍 내 주변 맛집</h2>
 
-    <div
-  id="mapButtons"
-  class="map-buttons"
-  hidden>
+  <p class="subtitle">
+    당첨된 메뉴를 지도에서 검색해 보세요!
+  </p>
 
-  <a
-    id="naverMap"
-    class="naver"
-    href="#"
-    target="_blank"
-    rel="noopener noreferrer">
+  <!-- 위치 입력 -->
+  <div class="location-section">
 
-    🟢 네이버 지도
+    <label for="locationInput">
+      📍 내 위치 입력
+    </label>
 
-  </a>
+    <input
+      type="text"
+      id="locationInput"
+      placeholder="예: 광주광역시 서구 치평동"
+      maxlength="100"
+      autocomplete="street-address"
+    >
 
-</div>
-    
-  </section>
+  </div>
+
+  <!-- 네이버 지도 -->
+  <div
+    id="mapButtons"
+    class="map-buttons"
+    hidden>
+
+    <a
+      id="naverMap"
+      class="naver"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      🟢 네이버 지도
+
+    </a>
+
+  </div>
+
+</section>
 
   <section class="back-section">
     <button
@@ -919,21 +969,79 @@ function playDingSound() {
 }
 
 /* ==========================================
-   네이버 지도 검색
+   내 위치 + 당첨 메뉴 네이버 지도 검색
 ========================================== */
+
+const locationInput =
+  document.getElementById("locationInput");
+
+const locationStorageKey =
+  "dinnerRouletteLocation";
+
+/* 저장된 위치 불러오기 */
+
+try {
+  locationInput.value =
+    localStorage.getItem(locationStorageKey) || "";
+} catch (error) {
+  locationInput.value = "";
+}
+
+/* 입력 위치 자동 저장 */
+
+locationInput.addEventListener("input", () => {
+
+  try {
+    localStorage.setItem(
+      locationStorageKey,
+      locationInput.value.trim()
+    );
+  } catch (error) {
+    console.warn("위치 저장 실패", error);
+  }
+
+});
+
+/* 지도 검색 링크 생성 */
+
+let selectedMenuName = "";
 
 function updateMapLinks(menuName) {
 
-  const query = menuName + " 맛집";
+  selectedMenuName = menuName;
+
+  mapButtons.hidden = false;
+
+}
+
+/* 네이버 지도 버튼 클릭 */
+
+naverMap.addEventListener("click", (event) => {
+
+  if (!selectedMenuName) {
+    event.preventDefault();
+    alert("먼저 룰렛을 돌려주세요.");
+    return;
+  }
+
+  const location = locationInput.value.trim();
+
+  if (!location) {
+    event.preventDefault();
+    alert("내 위치를 입력해 주세요.");
+    locationInput.focus();
+    return;
+  }
+
+  const query =
+    location + " " + selectedMenuName + " 맛집";
 
   const encoded = encodeURIComponent(query);
 
   naverMap.href =
     "https://map.naver.com/p/search/" + encoded;
 
-  mapButtons.hidden = false;
-
-}
+});
 
 /* ==========================================
    10. 룰렛 회전
