@@ -1190,8 +1190,25 @@ goRouletteBtn.addEventListener("click",() => {
   showPage("roulette");
 });
 
-goHomeBtn.addEventListener("click",() => {
+/* ==========================================
+   메뉴 관리로 돌아갈 때 위치 초기화
+========================================== */
+
+goHomeBtn.addEventListener("click", () => {
+
+  /* 위치 입력창 초기화 */
+  locationInput.value = "";
+
+  /* 브라우저에 저장된 위치 삭제 */
+  try {
+    localStorage.removeItem(locationStorageKey);
+  } catch (error) {
+    console.warn("위치 초기화 실패", error);
+  }
+
+  /* 첫 번째 페이지로 이동 */
   showPage("home");
+
 });
 
 /* ==========================================
@@ -1201,17 +1218,6 @@ goHomeBtn.addEventListener("click",() => {
 function spinWheel() {
   if (spinning) return;
   if (wheelMenus.length === 0) return;
-  /* =====================================
-   룰렛 실행 시 위치 입력 초기화
-===================================== */
-
-locationInput.value = "";
-
-try {
-  localStorage.removeItem(locationStorageKey);
-} catch (error) {
-  console.warn("위치 초기화 실패", error);
-}
 
   spinning = true;
 
