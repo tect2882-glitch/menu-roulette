@@ -1873,25 +1873,93 @@ function getAudioContext() {
   return audioContext;
 }
 
+/* ==========================================
+   룰렛 회전 효과음
+   띠리리리~ 전자음
+========================================== */
+
+let rollingSoundTimer = null;
+
 function startRollingSound() {
+
   const audio = getAudioContext();
+
   if (!audio) return;
 
   if (audio.state === "suspended") {
-    audio.resume().catch(()=>{});
+    audio.resume().catch(() => {});
   }
 
-  rollingOscillator = audio.createOscillator();
-  rollingGain = audio.createGain();
+  /* 기존 효과음 정리 */
 
-  rollingOscillator.type = "sawtooth";
-  rollingOscillator.frequency.value = 65;
-  rollingGain.gain.value = 0.025;
+  stopRollingSound();
 
-  rollingOscillator.connect(rollingGain);
-  rollingGain.connect(audio.destination);
+  /* 멜로디 음계 */
 
-  rollingOscillator.start();
+  const melody = [
+    523.25,  // 도
+    659.25,  // 미
+    783.99,  // 솔
+    1046.50, // 높은 도
+    783.99,  // 솔
+    659.25   // 미
+  ];
+
+  let noteIndex = 0;
+
+  /* 한 음 재생 */
+
+  function playNote() {
+
+    if (!rollingSoundTimer) return;
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    const now = audio.currentTime;
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+      melody[noteIndex % melody.length],
+      now
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.07,
+      now + 0.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 0.13
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.14);
+
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+
+    noteIndex++;
+  }
+
+  /* 0.15초마다 다음 음 재생 */
+
+  rollingSoundTimer = setInterval(
+    playNote,
+    150
+  );
+
+  playNote();
+
 }
 
 function stopRollingSound() {
