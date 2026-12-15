@@ -199,10 +199,14 @@ canvas {
   padding-top:25px;
   border-top:1px solid var(--border);
 }
+/* 네이버 지도와 주변 맛집 찾기 버튼 간격 */
+
 .map-buttons {
-  display:flex;
-  justify-content:center;
-  margin-top:20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 20px;
 }
 .map-buttons a {
   display:inline-block;
@@ -284,7 +288,13 @@ canvas {
 
   text-align: center;
 }
-  
+  /* 모바일 버튼 간격 */
+
+@media (max-width: 600px) {
+  .map-buttons {
+    gap: 15px;
+  }
+}
 </style>
 </head>
 
