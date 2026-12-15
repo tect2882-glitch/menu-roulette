@@ -1142,6 +1142,17 @@ goHomeBtn.addEventListener("click",() => {
 function spinWheel() {
   if (spinning) return;
   if (wheelMenus.length === 0) return;
+  /* =====================================
+   룰렛 실행 시 위치 입력 초기화
+===================================== */
+
+locationInput.value = "";
+
+try {
+  localStorage.removeItem(locationStorageKey);
+} catch (error) {
+  console.warn("위치 초기화 실패", error);
+}
 
   spinning = true;
 
