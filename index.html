@@ -355,55 +355,7 @@ canvas {
   outline: 2px solid #2563eb;
   border-color: #2563eb;
 }
-/* =====================================
-   메뉴 종류 선택 체크박스
-===================================== */
-
-.category-section {
-  max-width: 480px;
-  margin: 25px auto;
-}
-
-.category-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.category-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  padding: 12px;
-
-  background: white;
-  border: 1px solid #dbe3ee;
-  border-radius: 10px;
-
-  color: #1f3a5f;
-  font-size: 16px;
-  font-weight: bold;
-
-  cursor: pointer;
-}
-
-.category-item input {
-  width: 18px;
-  height: 18px;
-  accent-color: #2563eb;
-}
-
-/* 모바일 화면 */
-
-@media (max-width: 420px) {
-
-  .category-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-}
+  
   /* =====================================
    음식 종류 선택 영역
 ===================================== */
@@ -486,45 +438,7 @@ canvas {
       오늘의 저녁 메뉴를 결정해 보세요!<br>
       먹고 싶지 않은 메뉴는 제외할 수 있습니다.
     </p>
-    <!-- 메뉴 종류 선택 체크박스 -->
 
-<div class="category-section">
-
-  <div class="category-list">
-
-    <label class="category-item">
-      <input type="checkbox" name="category" value="한식">
-      한식
-    </label>
-
-    <label class="category-item">
-      <input type="checkbox" name="category" value="양식">
-      양식
-    </label>
-
-    <label class="category-item">
-      <input type="checkbox" name="category" value="중식">
-      중식
-    </label>
-
-    <label class="category-item">
-      <input type="checkbox" name="category" value="일식">
-      일식
-    </label>
-
-    <label class="category-item">
-      <input type="checkbox" name="category" value="전체" checked>
-      전체
-    </label>
-
-    <label class="category-item">
-      <input type="checkbox" name="category" value="공백">
-      공백
-    </label>
-
-  </div>
-
-</div>
   </header>
 
   <!-- 오늘의 저녁 메뉴 정하기 -->
