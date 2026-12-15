@@ -1373,11 +1373,14 @@ function showPage(page) {
       "blank-mode",blankMode
     );
 
-    rouletteHeader.hidden = blankMode;
-    rouletteFooter.hidden = blankMode;
-    mapSection.hidden = blankMode;
-    /* 공백 모드에서는 룰렛 버튼과 결과 숨기기 */
+  rouletteHeader.hidden = blankMode;
+rouletteFooter.hidden = blankMode;
+mapSection.hidden = blankMode;
 
+/* 공백 모드에서는 계산기도 숨기기 */
+document.getElementById("calculatorSection").hidden = blankMode;
+
+/* 공백 모드에서는 룰렛 버튼과 결과 숨기기 */
 spinBtn.hidden = blankMode;
 result.hidden = blankMode;
 
@@ -1550,7 +1553,6 @@ window.addEventListener("storage",event => {
     locationInput.value = event.newValue || "";
   }
 });
-=================================
 
 /* ==========================================
    16. 최초 실행
@@ -1558,7 +1560,345 @@ window.addEventListener("storage",event => {
 
 renderRecentHistory();
 drawWheel();
+/* ==========================================
+   17. N분의 1 계산기
+========================================== */
 
+const totalAmount =
+  document.getElementById("totalAmount");
+
+const peopleCount =
+  document.getElementById("peopleCount");
+
+const splitCalculateBtn =
+  document.getElementById("splitCalculateBtn");
+
+const splitResult =
+  document.getElementById("splitResult");
+
+
+splitCalculateBtn.addEventListener("click", () => {
+
+  const amount = Number(totalAmount.value);
+  const people = Number(peopleCount.value);
+
+  if (
+    totalAmount.value.trim() === "" ||
+    !Number.isSafeInteger(amount) ||
+    amount < 0
+  ) {
+    splitResult.textContent =
+      "⚠️ 올바른 총 금액을 입력해 주세요.";
+    return;
+  }
+
+  if (
+    peopleCount.value.trim() === "" ||
+    !Number.isSafeInteger(people) ||
+    people < 1
+  ) {
+    splitResult.textContent =
+      "⚠️ 인원수를 1명 이상 입력해 주세요.";
+    return;
+  }
+
+  const perPerson = Math.ceil(amount / people);
+
+  splitResult.textContent =
+    "💰 1인당 " +
+    perPerson.toLocaleString("ko-KR") +
+    "원";
+
+});
+
+
+/* ==========================================
+   18. 일반 계산기
+========================================== */
+
+const calcDisplay =
+  document.getElementById("calcDisplay");
+
+const calcButtons =
+  document.querySelectorAll("[data-calc]");
+
+let calcCurrent = "0";
+let calcPrevious = null;
+let calcOperator = null;
+let calcNewNumber = false;
+
+
+/* 계산기 화면 업데이트 */
+
+function updateCalcDisplay() {
+  calcDisplay.value = calcCurrent;
+}
+
+
+/* 계산 결과 숫자 처리 */
+
+function formatCalcNumber(number) {
+
+  if (!Number.isFinite(number)) {
+    return null;
+  }
+
+  const rounded =
+    Number(number.toPrecision(12));
+
+  if (!Number.isFinite(rounded)) {
+    return null;
+  }
+
+  return String(rounded);
+}
+
+
+/* 사칙연산 */
+
+function calculateValues(a, b, operator) {
+
+  switch (operator) {
+
+    case "+":
+      return a + b;
+
+    case "-":
+      return a - b;
+
+    case "*":
+      return a * b;
+
+    case "/":
+      return b === 0 ? null : a / b;
+
+    default:
+      return b;
+  }
+
+}
+
+
+/* 계산기 초기화 */
+
+function resetCalculator() {
+
+  calcCurrent = "0";
+  calcPrevious = null;
+  calcOperator = null;
+  calcNewNumber = false;
+
+  updateCalcDisplay();
+
+}
+
+
+/* 계산기 버튼 처리 */
+
+function handleCalculator(value) {
+
+  /* 전체 초기화 */
+
+  if (value === "C") {
+    resetCalculator();
+    return;
+  }
+
+
+  /* 한 글자 삭제 */
+
+  if (value === "back") {
+
+    if (calcNewNumber || calcCurrent === "오류") {
+
+      calcCurrent = "0";
+      calcNewNumber = false;
+
+    } else {
+
+      calcCurrent =
+        calcCurrent.length > 1
+          ? calcCurrent.slice(0, -1)
+          : "0";
+
+      if (calcCurrent === "-") {
+        calcCurrent = "0";
+      }
+
+    }
+
+    updateCalcDisplay();
+    return;
+  }
+
+
+  /* 숫자 입력 */
+
+  if (/^[0-9]$/.test(value)) {
+
+    if (calcCurrent === "오류") {
+      resetCalculator();
+    }
+
+    if (calcNewNumber) {
+
+      calcCurrent = value;
+      calcNewNumber = false;
+
+    } else if (
+      calcCurrent.replace(/[^0-9]/g, "").length < 12
+    ) {
+
+      calcCurrent =
+        calcCurrent === "0"
+          ? value
+          : calcCurrent + value;
+
+    }
+
+    updateCalcDisplay();
+    return;
+  }
+
+
+  /* 소수점 */
+
+  if (value === ".") {
+
+    if (calcCurrent === "오류") {
+      resetCalculator();
+    }
+
+    if (calcNewNumber) {
+
+      calcCurrent = "0.";
+      calcNewNumber = false;
+
+    } else if (!calcCurrent.includes(".")) {
+
+      calcCurrent += ".";
+
+    }
+
+    updateCalcDisplay();
+    return;
+  }
+
+
+  /* 퍼센트 */
+
+  if (value === "%") {
+
+    if (calcCurrent === "오류") return;
+
+    const formatted = formatCalcNumber(
+      Number(calcCurrent) / 100
+    );
+
+    calcCurrent = formatted ?? "오류";
+    calcNewNumber = true;
+
+    updateCalcDisplay();
+    return;
+  }
+
+
+  /* 연산자 */
+
+  if (["+", "-", "*", "/"].includes(value)) {
+
+    if (calcCurrent === "오류") return;
+
+    if (
+      calcOperator &&
+      calcPrevious !== null &&
+      !calcNewNumber
+    ) {
+
+      const result = calculateValues(
+        calcPrevious,
+        Number(calcCurrent),
+        calcOperator
+      );
+
+      const formatted =
+        result === null
+          ? null
+          : formatCalcNumber(result);
+
+      if (formatted === null) {
+
+        calcCurrent = "오류";
+        calcPrevious = null;
+        calcOperator = null;
+
+        updateCalcDisplay();
+        return;
+      }
+
+      calcCurrent = formatted;
+    }
+
+    calcPrevious = Number(calcCurrent);
+    calcOperator = value;
+    calcNewNumber = true;
+
+    updateCalcDisplay();
+    return;
+  }
+
+
+  /* 계산 결과 */
+
+  if (value === "=") {
+
+    if (
+      calcOperator === null ||
+      calcPrevious === null ||
+      calcNewNumber
+    ) {
+      return;
+    }
+
+    const result = calculateValues(
+      calcPrevious,
+      Number(calcCurrent),
+      calcOperator
+    );
+
+    const formatted =
+      result === null
+        ? null
+        : formatCalcNumber(result);
+
+    calcCurrent = formatted ?? "오류";
+
+    calcPrevious = null;
+    calcOperator = null;
+    calcNewNumber = true;
+
+    updateCalcDisplay();
+  }
+
+}
+
+
+/* 버튼 클릭 연결 */
+
+calcButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    handleCalculator(button.dataset.calc);
+
+  });
+
+});
+
+
+/* 최초 계산기 표시 */
+
+updateCalcDisplay();
 </script>
 </body>
 </html>
