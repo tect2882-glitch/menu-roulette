@@ -521,11 +521,10 @@ body {
 ========================================== */
 
 .weather-widget {
-  position: absolute;
-
-  top: 20px;
-  right: 25px;
-  z-index: 5;
+position: absolute;
+top: 5px;
+right: 25px;
+z-index: 5;
 
   width: 210px;
   min-height: 75px;
@@ -976,6 +975,35 @@ body {
   }
 
 }
+  /* =====================================
+   날씨 상자와 제목 박스 겹침 방지
+===================================== */
+
+#homePage,
+#roulettePage {
+  padding-top: 145px;
+}
+
+.weather-widget {
+  top: 5px;
+  right: 25px;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+  #homePage,
+  #roulettePage {
+    padding-top: 140px;
+  }
+
+  .weather-widget {
+    top: 5px;
+    right: 15px;
+  }
+
+}
 </style>
 </head>
 
@@ -1242,14 +1270,6 @@ body {
 
 </section>
 
-<section class="back-section">
-  <button id="goHomeBtn"
-          class="back-btn"
-          type="button">
-    🏠 메뉴 관리로 돌아가기
-  </button>
-</section>
-
   <!-- =====================================
      식사비 계산기
 ===================================== -->
@@ -1378,7 +1398,13 @@ body {
 </footer>
 
 </main>
-
+<section class="back-section">
+  <button id="goHomeBtn"
+          class="back-btn"
+          type="button">
+    🏠 메뉴 관리로 돌아가기
+  </button>
+</section>
 
 <script>
 "use strict";
