@@ -1956,33 +1956,85 @@ function playOvenDing() {
    룰렛 회전 시작
 ========================================== */
 
+/* ==========================================
+   룰렛 회전 효과음
+   띠리리리~ 전자음
+========================================== */
+
 function startRollingSound() {
 
   const audio = getAudioContext();
 
   if (!audio) return;
 
-  /* 기존 타이머 종료 */
-
+  /* 기존 효과음 종료 */
   stopRollingSound();
 
   if (audio.state === "suspended") {
     audio.resume().catch(() => {});
   }
 
-  /* 첫 번째 띵 */
+  /* 멜로디 음계 */
+  const melody = [
+    523.25,   // 도
+    659.25,   // 미
+    783.99,   // 솔
+    1046.50,  // 높은 도
+    783.99,   // 솔
+    659.25    // 미
+  ];
 
-  playOvenDing();
+  let noteIndex = 0;
 
-  /* 0.9초마다 띵 반복 */
+  function playNote() {
 
-  rollingSoundTimer = setInterval(() => {
+    if (rollingSoundTimer === null) return;
 
-    playOvenDing();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
 
-  }, 900);
+    const now = audio.currentTime;
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+      melody[noteIndex % melody.length],
+      now
+    );
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.07,
+      now + 0.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 0.13
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.14);
+
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+
+    noteIndex++;
+  }
+
+  /* 0.15초마다 다음 음 재생 */
+  rollingSoundTimer = setInterval(playNote, 150);
+
+  playNote();
 
 }
+
 
 
 /* ==========================================
