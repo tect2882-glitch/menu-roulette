@@ -606,10 +606,251 @@ body {
   }
 
 }
+  /* ==========================================
+   날씨 배경 애니메이션
+========================================== */
+
+/* 배경 애니메이션 영역 */
+
+#weatherAnimation {
+  position: fixed;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* 기존 콘텐츠를 애니메이션 위에 표시 */
+
+#homePage,
+#roulettePage {
+  position: relative;
+  z-index: 1;
+}
+
+/* 애니메이션 공통 */
+
+.weather-particle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* =====================================
+   맑음: 햇살
+===================================== */
+
+.weather-sun {
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 221, 87, 0.55) 0%,
+    rgba(255, 221, 87, 0.20) 45%,
+    transparent 75%
+  );
+
+  animation: sunshine 6s ease-in-out infinite alternate;
+}
+
+@keyframes sunshine {
+  from {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+}
+
+/* =====================================
+   구름
+===================================== */
+
+.weather-cloud {
+  font-size: 70px;
+  opacity: 0.45;
+
+  animation: cloudMove linear infinite;
+}
+
+@keyframes cloudMove {
+  from {
+    transform: translateX(-120px);
+  }
+
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+/* =====================================
+   비
+===================================== */
+
+.weather-rain {
+  width: 2px;
+  height: 25px;
+
+  background: rgba(59, 130, 246, 0.45);
+
+  border-radius: 3px;
+
+  animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+  from {
+    transform: translateY(-100px);
+  }
+
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* =====================================
+   눈
+===================================== */
+
+.weather-snow {
+  color: #ffffff;
+  font-size: 20px;
+
+  text-shadow: 0 0 4px #94a3b8;
+
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  from {
+    transform: translateY(-100px) translateX(0);
+  }
+
+  to {
+    transform: translateY(110vh) translateX(80px);
+  }
+}
+
+/* =====================================
+   별
+===================================== */
+
+.weather-star {
+  color: #facc15;
+  font-size: 20px;
+
+  animation: starTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* =====================================
+   안개
+===================================== */
+
+.weather-fog {
+  width: 300px;
+  height: 100px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.45);
+
+  filter: blur(30px);
+
+  animation: fogMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes fogMove {
+  from {
+    transform: translateX(-100px);
+    opacity: 0.2;
+  }
+
+  to {
+    transform: translateX(100px);
+    opacity: 0.7;
+  }
+}
+
+/* =====================================
+   번개
+===================================== */
+
+.weather-lightning {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(255,255,255,0.65);
+
+  opacity: 0;
+
+  animation: lightningFlash 8s infinite;
+}
+
+@keyframes lightningFlash {
+  0%, 90%, 94%, 100% {
+    opacity: 0;
+  }
+
+  91%, 93% {
+    opacity: 0.5;
+  }
+
+  92% {
+    opacity: 0.1;
+  }
+}
+
+/* =====================================
+   움직임 최소화
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .weather-particle,
+  .weather-lightning {
+    animation: none !important;
+  }
+
+  .weather-rain,
+  .weather-snow,
+  .weather-lightning {
+    display: none;
+  }
+
+}
 </style>
 </head>
 
 <body>
+  <!-- =====================================
+     날씨 배경 애니메이션
+===================================== -->
+
+<div
+  id="weatherAnimation"
+  aria-hidden="true">
+</div>
 
 <!-- 첫 번째 페이지 -->
 
@@ -2192,6 +2433,231 @@ const clockElements =
    날씨 코드별 디자인
 ========================================== */
 
+  /* ==========================================
+   날씨 애니메이션 생성
+========================================== */
+
+const weatherAnimation =
+  document.getElementById("weatherAnimation");
+
+let currentAnimationType = "";
+
+
+/* 애니메이션 요소 생성 */
+
+function createWeatherParticle(
+  className,
+  text,
+  left,
+  top,
+  duration,
+  delay
+) {
+
+  const element = document.createElement("div");
+
+  element.className =
+    "weather-particle " + className;
+
+  if (text) {
+    element.textContent = text;
+  }
+
+  element.style.left = left + "%";
+  element.style.top = top + "%";
+
+  element.style.animationDuration =
+    duration + "s";
+
+  element.style.animationDelay =
+    delay + "s";
+
+  weatherAnimation.appendChild(element);
+
+}
+
+
+/* 날씨별 애니메이션 적용 */
+
+function applyWeatherAnimation(code, isDay) {
+
+  let type = "sun";
+
+  if (code === 0 && isDay === 0) {
+    type = "star";
+  }
+
+  else if (code === 1 || code === 2 || code === 3) {
+    type = "cloud";
+  }
+
+  else if (code === 45 || code === 48) {
+    type = "fog";
+  }
+
+  else if (
+    (code >= 51 && code <= 67) ||
+    (code >= 80 && code <= 82)
+  ) {
+    type = "rain";
+  }
+
+  else if (
+    (code >= 71 && code <= 77) ||
+    (code >= 85 && code <= 86)
+  ) {
+    type = "snow";
+  }
+
+  else if (code >= 95 && code <= 99) {
+    type = "lightning";
+  }
+
+  /* 같은 날씨면 다시 생성하지 않음 */
+
+  if (currentAnimationType === type) {
+    return;
+  }
+
+  currentAnimationType = type;
+
+  /* 기존 애니메이션 제거 */
+
+  weatherAnimation.innerHTML = "";
+
+
+  /* 맑음 */
+
+  if (type === "sun") {
+
+    createWeatherParticle(
+      "weather-sun",
+      "",
+      75,
+      10,
+      6,
+      0
+    );
+
+  }
+
+
+  /* 별빛 */
+
+  if (type === "star") {
+
+    for (let i = 0; i < 25; i++) {
+
+      createWeatherParticle(
+        "weather-star",
+        "✦",
+        Math.random() * 100,
+        Math.random() * 100,
+        2 + Math.random() * 4,
+        Math.random() * -5
+      );
+
+    }
+
+  }
+
+
+  /* 구름 */
+
+  if (type === "cloud") {
+
+    for (let i = 0; i < 6; i++) {
+
+      createWeatherParticle(
+        "weather-cloud",
+        "☁",
+        Math.random() * 100,
+        Math.random() * 80,
+        15 + Math.random() * 15,
+        Math.random() * -20
+      );
+
+    }
+
+  }
+
+
+  /* 비 */
+
+  if (type === "rain" || type === "lightning") {
+
+    for (let i = 0; i < 65; i++) {
+
+      createWeatherParticle(
+        "weather-rain",
+        "",
+        Math.random() * 100,
+        Math.random() * 100,
+        0.8 + Math.random() * 0.8,
+        Math.random() * -3
+      );
+
+    }
+
+  }
+
+
+  /* 눈 */
+
+  if (type === "snow") {
+
+    for (let i = 0; i < 45; i++) {
+
+      createWeatherParticle(
+        "weather-snow",
+        "❄",
+        Math.random() * 100,
+        Math.random() * 100,
+        5 + Math.random() * 5,
+        Math.random() * -10
+      );
+
+    }
+
+  }
+
+
+  /* 안개 */
+
+  if (type === "fog") {
+
+    for (let i = 0; i < 8; i++) {
+
+      createWeatherParticle(
+        "weather-fog",
+        "",
+        Math.random() * 100,
+        Math.random() * 100,
+        8 + Math.random() * 8,
+        Math.random() * -10
+      );
+
+    }
+
+  }
+
+
+  /* 번개 */
+
+  if (type === "lightning") {
+
+    const lightning =
+      document.createElement("div");
+
+    lightning.className =
+      "weather-lightning";
+
+    weatherAnimation.appendChild(lightning);
+
+  }
+
+}
+  
 function getWeatherStyle(code, isDay) {
 
   /* 맑음 */
@@ -2386,6 +2852,12 @@ async function updateWeather() {
       "--weather-bg",
       weatherStyle.background
     );
+    /* 날씨에 맞는 배경 애니메이션 적용 */
+
+applyWeatherAnimation(
+  weatherCode,
+  isDay
+);
 
   } catch (error) {
 
