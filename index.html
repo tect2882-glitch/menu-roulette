@@ -493,6 +493,119 @@ canvas {
   }
 
 }
+/* ==========================================
+   서울 날씨 연동 배경
+========================================== */
+
+/* 날씨에 따라 사이트 바깥 배경색 변경 */
+
+body {
+  background-color: var(--weather-bg, #f1f5f9);
+  transition: background-color 1.5s ease;
+}
+
+/* 기존 컨테이너 디자인 유지 */
+
+#homePage,
+#roulettePage {
+  position: relative;
+  padding-top: 115px;
+}
+
+/* ==========================================
+   날씨 및 디지털 시계 정보 상자
+========================================== */
+
+.weather-widget {
+  position: absolute;
+
+  top: 20px;
+  right: 25px;
+
+  width: 210px;
+  min-height: 75px;
+
+  padding: 12px 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  background: #ffffff;
+
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
+
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+
+  text-align: center;
+  color: #1f3a5f;
+}
+
+/* 날씨 텍스트 */
+
+.weather-text {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+/* 디지털 시계 */
+
+.weather-clock {
+  font-size: 20px;
+  font-weight: bold;
+
+  color: #2563eb;
+
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   모바일 화면
+========================================== */
+
+@media (max-width: 600px) {
+
+  #homePage,
+  #roulettePage {
+    padding-top: 110px;
+  }
+
+  .weather-widget {
+    top: 15px;
+    right: 15px;
+
+    width: 190px;
+    min-height: 70px;
+
+    padding: 10px;
+  }
+
+  .weather-text {
+    font-size: 12px;
+  }
+
+  .weather-clock {
+    font-size: 18px;
+  }
+
+}
+
+/* 움직임 최소화 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body {
+    transition: none;
+  }
+
+}
 </style>
 </head>
 
@@ -501,6 +614,29 @@ canvas {
 <!-- 첫 번째 페이지 -->
 
 <main id="homePage" class="container">
+  <!-- =====================================
+     서울 날씨 및 디지털 시계
+===================================== -->
+
+<div class="weather-widget">
+
+  <div
+    class="weather-text"
+    data-weather>
+
+    🌤️ 날씨 확인 중... (서울 기준)
+
+  </div>
+
+  <div
+    class="weather-clock"
+    data-clock>
+
+    --:--:-- AM
+
+  </div>
+
+</div>
 
 <header class="header">
   <h1>🍽️ 오늘 뭐 먹지?</h1>
@@ -614,6 +750,30 @@ canvas {
 <main id="roulettePage"
       class="container roulette-container"
       hidden>
+  <!-- =====================================
+     서울 날씨 및 디지털 시계
+===================================== -->
+
+<div class="weather-widget">
+
+  <div
+    class="weather-text"
+    data-weather>
+
+    🌤️ 날씨 확인 중... (서울 기준)
+
+  </div>
+
+  <div
+    class="weather-clock"
+    data-clock>
+
+    --:--:-- AM
+
+  </div>
+
+</div>
+
 
 <header id="rouletteHeader" class="header">
   <h1>🎡 오늘 뭐 먹지?</h1>
@@ -1999,6 +2159,348 @@ calcButtons.forEach(button => {
 /* 최초 계산기 표시 */
 
 updateCalcDisplay();
+  /* ==========================================
+   19. 서울 경복궁 날씨 및 디지털 시계
+========================================== */
+
+/* 경복궁 주변 좌표 */
+
+const WEATHER_LATITUDE = 37.5796;
+const WEATHER_LONGITUDE = 126.9770;
+
+/* Open-Meteo API 주소 */
+
+const WEATHER_API_URL =
+  "https://api.open-meteo.com/v1/forecast" +
+  "?latitude=" + WEATHER_LATITUDE +
+  "&longitude=" + WEATHER_LONGITUDE +
+  "&current=temperature_2m,weather_code,is_day" +
+  "&timezone=Asia%2FSeoul";
+
+/* 날씨 표시 요소 */
+
+const weatherElements =
+  document.querySelectorAll("[data-weather]");
+
+/* 시계 표시 요소 */
+
+const clockElements =
+  document.querySelectorAll("[data-clock]");
+
+
+/* ==========================================
+   날씨 코드별 디자인
+========================================== */
+
+function getWeatherStyle(code, isDay) {
+
+  /* 맑음 */
+
+  if (code === 0) {
+
+    if (isDay === 0) {
+
+      return {
+        text: "🌙 맑음",
+        background: "#DBEAFE"
+      };
+
+    }
+
+    return {
+      text: "☀️ 맑음",
+      background: "#E0F2FE"
+    };
+
+  }
+
+  /* 대체로 맑음 */
+
+  if (code === 1 || code === 2) {
+
+    return {
+      text: "⛅ 구름 조금",
+      background: "#FFF7ED"
+    };
+
+  }
+
+  /* 흐림 */
+
+  if (code === 3) {
+
+    return {
+      text: "☁️ 흐림",
+      background: "#E2E8F0"
+    };
+
+  }
+
+  /* 안개 */
+
+  if (code === 45 || code === 48) {
+
+    return {
+      text: "🌫️ 안개",
+      background: "#E2E8F0"
+    };
+
+  }
+
+  /* 비 */
+
+  if (
+    (code >= 51 && code <= 67) ||
+    (code >= 80 && code <= 82)
+  ) {
+
+    return {
+      text: "🌧️ 비",
+      background: "#DBEAFE"
+    };
+
+  }
+
+  /* 눈 */
+
+  if (
+    (code >= 71 && code <= 77) ||
+    (code >= 85 && code <= 86)
+  ) {
+
+    return {
+      text: "❄️ 눈",
+      background: "#F8FAFC"
+    };
+
+  }
+
+  /* 천둥번개 */
+
+  if (code >= 95 && code <= 99) {
+
+    return {
+      text: "⛈️ 천둥번개",
+      background: "#EDE9FE"
+    };
+
+  }
+
+  /* 기타 날씨 */
+
+  return {
+    text: "🌤️ 날씨",
+    background: "#F1F5F9"
+  };
+
+}
+
+
+/* ==========================================
+   날씨 데이터 가져오기
+========================================== */
+
+async function updateWeather() {
+
+  try {
+
+    const response = await fetch(
+      WEATHER_API_URL,
+      {
+        cache: "no-store"
+      }
+    );
+
+    if (!response.ok) {
+
+      throw new Error(
+        "날씨 API 응답 오류"
+      );
+
+    }
+
+    const data = await response.json();
+
+    const current = data.current;
+
+    if (!current) {
+
+      throw new Error(
+        "날씨 데이터가 없습니다."
+      );
+
+    }
+
+    const temperature =
+      Number(current.temperature_2m);
+
+    const weatherCode =
+      Number(current.weather_code);
+
+    const isDay =
+      Number(current.is_day);
+
+    /* 데이터 검증 */
+
+    if (
+      !Number.isFinite(temperature) ||
+      !Number.isFinite(weatherCode) ||
+      !Number.isFinite(isDay)
+    ) {
+
+      throw new Error(
+        "올바르지 않은 날씨 데이터"
+      );
+
+    }
+
+    /* 날씨 디자인 가져오기 */
+
+    const weatherStyle =
+      getWeatherStyle(weatherCode, isDay);
+
+    /* 기온 표시 */
+
+    const temperatureText =
+      Math.round(temperature) + "°C";
+
+    /* 날씨 문구 */
+
+    const weatherText =
+      weatherStyle.text +
+      " · " +
+      temperatureText +
+      " (서울 기준)";
+
+    /* 두 페이지 날씨 업데이트 */
+
+    weatherElements.forEach(element => {
+
+      element.textContent = weatherText;
+
+    });
+
+    /* 배경색 변경 */
+
+    document.body.style.setProperty(
+      "--weather-bg",
+      weatherStyle.background
+    );
+
+  } catch (error) {
+
+    console.warn(
+      "날씨 정보를 가져오지 못했습니다.",
+      error
+    );
+
+    /* 오류 시 안내 */
+
+    weatherElements.forEach(element => {
+
+      element.textContent =
+        "🌤️ 날씨 확인 불가 (서울 기준)";
+
+    });
+
+    /* 기존 배경색 유지 */
+
+  }
+
+}
+
+
+/* ==========================================
+   서울 디지털 시계
+========================================== */
+
+function updateSeoulClock() {
+
+  const now = new Date();
+
+  /* 서울 시간 기준 */
+
+  const formatter = new Intl.DateTimeFormat(
+    "en-US",
+    {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }
+  );
+
+  const parts = formatter.formatToParts(now);
+
+  /* 시간 요소 추출 */
+
+  function getPart(type) {
+
+    const part = parts.find(
+      item => item.type === type
+    );
+
+    return part ? part.value : "00";
+
+  }
+
+  const hour = getPart("hour");
+  const minute = getPart("minute");
+  const second = getPart("second");
+
+  const period =
+    getPart("dayPeriod").toUpperCase();
+
+  /* 12시간제 디지털 시계 */
+
+  const clockText =
+    hour + ":" +
+    minute + ":" +
+    second + " " +
+    period;
+
+  /* 두 페이지 시계 업데이트 */
+
+  clockElements.forEach(element => {
+
+    element.textContent = clockText;
+
+  });
+
+}
+
+
+/* ==========================================
+   최초 실행
+========================================== */
+
+/* 사이트 접속 시 날씨 조회 */
+
+updateWeather();
+
+/* 사이트 접속 시 시계 표시 */
+
+updateSeoulClock();
+
+
+/* ==========================================
+   자동 갱신
+========================================== */
+
+/* 1시간마다 날씨 갱신 */
+
+setInterval(
+  updateWeather,
+  60 * 60 * 1000
+);
+
+/* 1초마다 시계 갱신 */
+
+setInterval(
+  updateSeoulClock,
+  1000
+);
 </script>
 </body>
 </html>
