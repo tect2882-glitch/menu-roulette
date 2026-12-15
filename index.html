@@ -1004,6 +1004,50 @@ z-index: 5;
   }
 
 }
+  /* =====================================
+   메뉴 관리로 돌아가기 버튼
+===================================== */
+
+#roulettePage .back-section {
+  width: 100%;
+  margin-top: 30px;
+  margin-bottom: 20px;
+
+  text-align: center;
+}
+
+#roulettePage .back-btn {
+  display: inline-block;
+
+  min-width: 220px;
+
+  padding: 15px 25px;
+
+  background: #e2e8f0;
+  color: #334155;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+#roulettePage .back-btn:hover {
+  background: #cbd5e1;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+  #roulettePage .back-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+}
 </style>
 </head>
 
@@ -1397,14 +1441,24 @@ z-index: 5;
   Menu Roulette
 </footer>
 
-</main>
+<!-- =====================================
+     메뉴 관리로 돌아가기
+===================================== -->
+
 <section class="back-section">
-  <button id="goHomeBtn"
-          class="back-btn"
-          type="button">
+
+  <button
+    id="goHomeBtn"
+    class="back-btn"
+    type="button">
+
     🏠 메뉴 관리로 돌아가기
+
   </button>
+
 </section>
+
+</main>
 
 <script>
 "use strict";
@@ -2072,7 +2126,12 @@ result.hidden = blankMode;
   window.scrollTo(0,0);
 }
 
-goRouletteBtn.addEventListener("click",() => {
+/* ==========================================
+   룰렛 시작 및 브라우저 방문 기록 추가
+========================================== */
+
+goRouletteBtn.addEventListener("click", () => {
+
   const selected = getSelectedCategories();
 
   if (selected.length === 0) {
@@ -2085,32 +2144,59 @@ goRouletteBtn.addEventListener("click",() => {
 
   if (available.length === 0) {
     categoryStatus.textContent =
-      "⚠️ 선택 가능한 메뉴가 없습니다. 제외 목록을 확인하세요.";
+      "⚠️ 선택 가능한 메뉴가 없습니다.";
     return;
   }
 
   categoryStatus.textContent = "";
+
+  /* 룰렛 페이지 방문 기록 추가 */
+
+  history.pushState(
+    { page: "roulette" },
+    "",
+    "#roulette"
+  );
+
+  /* 룰렛 페이지 표시 */
+
   showPage("roulette");
+
 });
 
 /* ==========================================
    메뉴 관리로 돌아갈 때 위치 초기화
 ========================================== */
 
+/* ==========================================
+   메뉴 관리로 돌아가기
+========================================== */
+
 goHomeBtn.addEventListener("click", () => {
 
+  if (spinning) return;
+
   /* 위치 입력창 초기화 */
+
   locationInput.value = "";
 
-  /* 브라우저에 저장된 위치 삭제 */
   try {
     localStorage.removeItem(locationStorageKey);
   } catch (error) {
     console.warn("위치 초기화 실패", error);
   }
 
-  /* 첫 번째 페이지로 이동 */
-  showPage("home");
+  /* 브라우저 방문 기록으로 돌아가기 */
+
+  if (history.state?.page === "roulette") {
+
+    history.back();
+
+  } else {
+
+    showPage("home");
+
+  }
 
 });
 
@@ -2202,6 +2288,51 @@ function spinWheel() {
 
 spinBtn.addEventListener("click",spinWheel);
 
+/* ==========================================
+   모바일 브라우저 뒤로 가기 지원
+========================================== */
+
+/* 첫 페이지 방문 기록 설정 */
+
+if (history.state?.page !== "roulette") {
+
+  history.replaceState(
+    { page: "home" },
+    "",
+    window.location.pathname + window.location.search
+  );
+
+}
+
+/* 브라우저 뒤로 가기 감지 */
+
+window.addEventListener("popstate", () => {
+
+  const page =
+    history.state?.page === "roulette"
+      ? "roulette"
+      : "home";
+
+  /* 첫 페이지로 돌아갈 때 위치 초기화 */
+
+  if (page === "home") {
+
+    locationInput.value = "";
+
+    try {
+      localStorage.removeItem(locationStorageKey);
+    } catch (error) {
+      console.warn("위치 초기화 실패", error);
+    }
+
+  }
+
+  /* 화면 전환 */
+
+  showPage(page);
+
+});
+  
 /* ==========================================
    15. 다른 탭 데이터 동기화
 ========================================== */
