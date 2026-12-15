@@ -80,7 +80,7 @@ input:focus-visible {
 }
 .start-btn:hover { background:#1d4ed8; }
 
-.menu-section,.recent-section {
+.recent-section {
   margin-top:25px;
   padding:25px;
   background:var(--light);
@@ -88,7 +88,7 @@ input:focus-visible {
   border-radius:15px;
 }
 
-.menu-list,.category-list,.recent-list {
+.category-list,.recent-list {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
@@ -208,13 +208,22 @@ canvas {
   margin-top: 20px;
 }
 .map-buttons a {
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width:180px;
+  min-height:54px;
+
   padding:15px 25px;
   border-radius:12px;
+
   color:white;
   text-decoration:none;
+
   font-size:18px;
   font-weight:bold;
+  text-align:center;
 }
 .naver { background:#03c75a; }
 .naver:hover { background:#02a84c; }
@@ -269,24 +278,14 @@ canvas {
   body { padding:10px; }
   .container { padding:20px 15px; }
   h1 { font-size:24px; }
-  .menu-list,.recent-list,.category-list {
-    grid-template-columns:1fr;
-  }
+.recent-list,.category-list {
+  grid-template-columns:1fr;
+}
+
   .wheel-box { max-width:340px; }
   #result { font-size:21px; }
 }
-  /* 네이버 지도 및 주변 맛집 찾기 버튼 */
 
-.map-buttons a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-width: 180px;
-  min-height: 54px;
-
-  text-align: center;
-}
   /* 모바일 버튼 간격 */
 
 @media (max-width: 600px) {
@@ -597,12 +596,6 @@ const allMenus = [
   ...new Set(Object.values(menuData).flat())
 ];
 
-const originalMenus = [
-  "피자","치킨","마라탕","탕수육",
-  "햄버거","샌드위치","초밥","삼겹살",
-  "라멘","파스타"
-];
-
 /* ==========================================
    3. 화면 요소
 ========================================== */
@@ -638,7 +631,6 @@ const rouletteFooter = document.getElementById("rouletteFooter");
    4. 데이터 저장
 ========================================== */
 
-const storageKey = "dinnerRouletteExcluded";
 const recentStorageKey = "dinnerRecentMenusV2";
 const locationStorageKey = "dinnerRouletteLocation";
 
@@ -662,7 +654,6 @@ function saveStorage(key, value) {
   }
 }
 
-let excluded = [...new Set(readStorage(storageKey))];
 let recentHistory = readStorage(recentStorageKey).slice(0,5);
 
 try {
@@ -1326,10 +1317,6 @@ spinBtn.addEventListener("click",spinWheel);
 ========================================== */
 
 window.addEventListener("storage",event => {
-  if (event.key === storageKey) {
-    excluded = [...new Set(readStorage(storageKey))];
-    renderExcludeList();
-  }
 
   if (event.key === recentStorageKey) {
     recentHistory =
@@ -1342,12 +1329,12 @@ window.addEventListener("storage",event => {
     locationInput.value = event.newValue || "";
   }
 });
+=================================
 
 /* ==========================================
    16. 최초 실행
 ========================================== */
 
-renderExcludeList();
 renderRecentHistory();
 drawWheel();
 
