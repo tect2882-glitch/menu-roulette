@@ -2068,18 +2068,67 @@ nearbyMap.addEventListener("click", event => {
 });
 
 /* ==========================================
-   13. 페이지 전환
+   13. 페이지 전환 및 브라우저 방문 기록
 ========================================== */
 
+/* 현재 페이지 */
+
+let currentPage = "home";
+
+/* 룰렛 애니메이션 식별 번호 */
+
+let spinToken = 0;
+
+/* 위치 입력 초기화 */
+
+function clearLocation() {
+
+  locationInput.value = "";
+
+  try {
+    localStorage.removeItem(locationStorageKey);
+  } catch (error) {
+    console.warn("위치 초기화 실패", error);
+  }
+
+}
+
+/* 진행 중인 룰렛 중단 */
+
+function cancelSpin() {
+
+  if (!spinning) return;
+
+  spinToken++;
+
+  spinning = false;
+
+  stopRollingSound();
+
+  spinBtn.disabled = false;
+  goHomeBtn.disabled = false;
+
+}
+
+/* 페이지 표시 */
+
 function showPage(page) {
-  if (spinning) return;
 
   const isRoulette = page === "roulette";
+
+  /* 화면을 벗어날 때 회전 중단 */
+
+  if (!isRoulette) {
+    cancelSpin();
+  }
+
+  currentPage = page;
 
   homePage.hidden = isRoulette;
   roulettePage.hidden = !isRoulette;
 
   if (isRoulette) {
+
     angle = 0;
     selectedMenuName = "";
 
@@ -2090,19 +2139,20 @@ function showPage(page) {
     wheelMenus = createRandomMenus();
 
     roulettePage.classList.toggle(
-      "blank-mode",blankMode
+      "blank-mode",
+      blankMode
     );
 
-  rouletteHeader.hidden = blankMode;
-rouletteFooter.hidden = blankMode;
-mapSection.hidden = blankMode;
+    rouletteHeader.hidden = blankMode;
+    rouletteFooter.hidden = blankMode;
+    mapSection.hidden = blankMode;
 
-/* 공백 모드에서는 계산기도 숨기기 */
-document.getElementById("calculatorSection").hidden = blankMode;
+    document.getElementById(
+      "calculatorSection"
+    ).hidden = blankMode;
 
-/* 공백 모드에서는 룰렛 버튼과 결과 숨기기 */
-spinBtn.hidden = blankMode;
-result.hidden = blankMode;
+    spinBtn.hidden = blankMode;
+    result.hidden = blankMode;
 
     mapButtons.hidden = true;
 
@@ -2110,24 +2160,25 @@ result.hidden = blankMode;
       ? "🟠 밥 묵으라!!"
       : "🎯 오늘의 저녁 메뉴는?";
 
-    spinBtn.textContent = blankMode
-      ? "🟠 룰렛 돌리기"
-      : "🎡 룰렛 돌리기";
+    spinBtn.textContent = "🎡 룰렛 돌리기";
 
-    spinBtn.disabled =
-      wheelMenus.length === 0;
+    spinBtn.disabled = wheelMenus.length === 0;
 
     drawWheel();
 
   } else {
+
+    clearLocation();
     renderRecentHistory();
+
   }
 
-  window.scrollTo(0,0);
+  window.scrollTo(0, 0);
+
 }
 
 /* ==========================================
-   룰렛 시작 및 브라우저 방문 기록 추가
+   룰렛 시작하기
 ========================================== */
 
 goRouletteBtn.addEventListener("click", () => {
@@ -2135,22 +2186,26 @@ goRouletteBtn.addEventListener("click", () => {
   const selected = getSelectedCategories();
 
   if (selected.length === 0) {
+
     categoryStatus.textContent =
       "⚠️ 음식 종류를 하나 이상 선택해 주세요.";
+
     return;
   }
 
   const available = createRandomMenus();
 
   if (available.length === 0) {
+
     categoryStatus.textContent =
       "⚠️ 선택 가능한 메뉴가 없습니다.";
+
     return;
   }
 
   categoryStatus.textContent = "";
 
-  /* 룰렛 페이지 방문 기록 추가 */
+  /* 브라우저 방문 기록 추가 */
 
   history.pushState(
     { page: "roulette" },
@@ -2158,48 +2213,11 @@ goRouletteBtn.addEventListener("click", () => {
     "#roulette"
   );
 
-  /* 룰렛 페이지 표시 */
-
   showPage("roulette");
 
 });
 
-/* ==========================================
-   메뉴 관리로 돌아갈 때 위치 초기화
-========================================== */
-
-/* ==========================================
-   메뉴 관리로 돌아가기
-========================================== */
-
-goHomeBtn.addEventListener("click", () => {
-
-  if (spinning) return;
-
-  /* 위치 입력창 초기화 */
-
-  locationInput.value = "";
-
-  try {
-    localStorage.removeItem(locationStorageKey);
-  } catch (error) {
-    console.warn("위치 초기화 실패", error);
-  }
-
-  /* 브라우저 방문 기록으로 돌아가기 */
-
-  if (history.state?.page === "roulette") {
-
-    history.back();
-
-  } else {
-
-    showPage("home");
-
-  }
-
-});
-
+/* =============================
 /* ==========================================
    14. 룰렛 회전
 ========================================== */
@@ -2209,6 +2227,9 @@ function spinWheel() {
   if (wheelMenus.length === 0) return;
 
   spinning = true;
+  /* 이번 룰렛의 식별 번호 */
+
+const thisSpinToken = ++spinToken;
 
   spinBtn.disabled = true;
   goHomeBtn.disabled = true;
@@ -2243,6 +2264,11 @@ function spinWheel() {
     const progress = Math.min(
       1,(now-startTime)/duration
     );
+    /* 취소된 룰렛은 더 이상 실행하지 않음 */
+
+if (thisSpinToken !== spinToken) {
+  return;
+}
 
     const eased =
       1-Math.pow(1-progress,4);
@@ -2289,10 +2315,10 @@ function spinWheel() {
 spinBtn.addEventListener("click",spinWheel);
 
 /* ==========================================
-   모바일 브라우저 뒤로 가기 지원
+   PC 및 모바일 브라우저 뒤로 가기
 ========================================== */
 
-/* 첫 페이지 방문 기록 설정 */
+/* 최초 페이지 방문 기록 설정 */
 
 if (history.state?.page !== "roulette") {
 
@@ -2304,30 +2330,14 @@ if (history.state?.page !== "roulette") {
 
 }
 
-/* 브라우저 뒤로 가기 감지 */
+/* 브라우저 뒤로 가기 및 앞으로 가기 */
 
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", event => {
 
   const page =
-    history.state?.page === "roulette"
+    event.state?.page === "roulette"
       ? "roulette"
       : "home";
-
-  /* 첫 페이지로 돌아갈 때 위치 초기화 */
-
-  if (page === "home") {
-
-    locationInput.value = "";
-
-    try {
-      localStorage.removeItem(locationStorageKey);
-    } catch (error) {
-      console.warn("위치 초기화 실패", error);
-    }
-
-  }
-
-  /* 화면 전환 */
 
   showPage(page);
 
@@ -2357,6 +2367,20 @@ window.addEventListener("storage",event => {
 
 renderRecentHistory();
 drawWheel();
+  
+/* ==========================================
+   새로고침 시 페이지 복원
+========================================== */
+
+if (
+  history.state?.page === "roulette" ||
+  window.location.hash === "#roulette"
+) {
+
+  showPage("roulette");
+
+}
+  
 /* ==========================================
    17. N분의 1 계산기
 ========================================== */
