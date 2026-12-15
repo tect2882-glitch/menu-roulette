@@ -1878,7 +1878,83 @@ function getAudioContext() {
    띠리리리~ 전자음
 ========================================== */
 
+/* ==========================================
+   룰렛 회전 효과음
+   오븐 완료 알림 같은 맑은 띵 소리
+========================================== */
+
 let rollingSoundTimer = null;
+
+/* 띵 소리 한 번 재생 */
+
+function playOvenDing() {
+
+  const audio = getAudioContext();
+
+  if (!audio) return;
+
+  const now = audio.currentTime;
+
+  /* 맑고 선명한 종소리 */
+
+  const frequencies = [
+    880,
+    1320,
+    1760
+  ];
+
+  const volumes = [
+    0.12,
+    0.045,
+    0.02
+  ];
+
+  frequencies.forEach((frequency, index) => {
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(
+      frequency,
+      now
+    );
+
+    gain.gain.setValueAtTime(
+      0.0001,
+      now
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      volumes[index],
+      now + 0.01
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now + 0.55
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.56);
+
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+
+  });
+
+}
+
+
+/* ==========================================
+   룰렛 회전 시작
+========================================== */
 
 function startRollingSound() {
 
@@ -1886,81 +1962,28 @@ function startRollingSound() {
 
   if (!audio) return;
 
+  /* 기존 타이머 종료 */
+
+  stopRollingSound();
+
   if (audio.state === "suspended") {
     audio.resume().catch(() => {});
   }
 
-  /* 기존 효과음 정리 */
+  /* 첫 번째 띵 */
 
-  stopRollingSound();
+  playOvenDing();
 
-  /* 멜로디 음계 */
+  /* 0.9초마다 띵 반복 */
 
-  const melody = [
-    523.25,  // 도
-    659.25,  // 미
-    783.99,  // 솔
-    1046.50, // 높은 도
-    783.99,  // 솔
-    659.25   // 미
-  ];
+  rollingSoundTimer = setInterval(() => {
 
-  let noteIndex = 0;
+    playOvenDing();
 
-  /* 한 음 재생 */
-
-  function playNote() {
-
-    if (!rollingSoundTimer) return;
-
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-
-    const now = audio.currentTime;
-
-    oscillator.type = "sine";
-
-    oscillator.frequency.setValueAtTime(
-      melody[noteIndex % melody.length],
-      now
-    );
-
-    gain.gain.setValueAtTime(0.0001, now);
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.07,
-      now + 0.015
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      now + 0.13
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-
-    oscillator.start(now);
-    oscillator.stop(now + 0.14);
-
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      gain.disconnect();
-    };
-
-    noteIndex++;
-  }
-
-  /* 0.15초마다 다음 음 재생 */
-
-  rollingSoundTimer = setInterval(
-    playNote,
-    150
-  );
-
-  playNote();
+  }, 900);
 
 }
+
 
 /* ==========================================
    룰렛 회전 효과음 종료
@@ -1968,27 +1991,34 @@ function startRollingSound() {
 
 function stopRollingSound() {
 
-  /* 띠리리 멜로디 중단 */
+  /* 반복 효과음 종료 */
 
   if (rollingSoundTimer !== null) {
+
     clearInterval(rollingSoundTimer);
+
     rollingSoundTimer = null;
+
   }
 
   /* 기존 효과음 정리 */
 
   if (rollingOscillator) {
+
     try {
       rollingOscillator.stop();
     } catch (error) {}
 
     rollingOscillator.disconnect();
     rollingOscillator = null;
+
   }
 
   if (rollingGain) {
+
     rollingGain.disconnect();
     rollingGain = null;
+
   }
 
 }
