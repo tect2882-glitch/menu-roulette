@@ -293,122 +293,205 @@ canvas {
     gap: 15px;
   }
 }
-  /* =====================================
-   식사비 계산기 디자인
+/* =====================================
+   계산기 전체 디자인
 ===================================== */
 
 .calculator-section {
-  margin-*op: 35px;
-  padding-top: 25px;
-  b*rder-top: 1px solid #e2e8f0;
+  margin-top: 50px;
+  padding-top: 40px;
+  border-top: 1px solid #e2e8f0;
 }
 
-.c*lculator-grid {
+.calculator-grid {
   display: grid;
- *grid-template-columns: repeat(2, m*nmax(0, 1fr));
-  gap: 20px;
-  marg*n-top: 20px;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-top: 30px;
 }
 
-.calculator-card {*  min-width: 0;
-  padding: 20px 15*x;
+.calculator-card {
+  width: 100%;
+  min-width: 0;
+  padding: 30px;
   background: #f8fafc;
-  border* 1px solid #e2e8f0;
-  border-radiu*: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
 }
 
 .calculator-card h3 {
- *color: #1f3a5f;
-  font-size: 18px;*  margin: 0 0 20px;
+  color: #1f3a5f;
+  font-size: 22px;
+  margin: 0 0 30px;
 }
 
-.calculator*card label {
+/* N분의 1 계산기 */
+
+.calculator-card label {
   display: block;
-  m*rgin: 15px 0 8px;
-  text-align: le*t;
-  font-size: 14px;
-  font-weigh*: bold;
+  margin: 20px 0 12px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: bold;
   color: #334155;
 }
 
-.calc*lator-card input {
+.calculator-card input {
+  display: block;
   width: 100%;
-* min-width: 0;
-  padding: 13px;
-  *order: 1px solid #cbd5e1;
-  border*radius: 10px;
-  font-size: 16px;
- *font-family: inherit;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 18px;
+  font-family: inherit;
 }
 
-.calc-btn*{
+.calc-btn {
   width: 100%;
-  margin: 20px 0 *0px;
+  margin: 30px 0 15px;
+  padding: 16px;
   background: #2563eb;
-  colo*: white;
+  color: white;
   font-weight: bold;
 }
 
-.*alc-result {
-  margin-top: 15px;
- *padding: 15px 10px;
-  background: *eff6ff;
-  border-radius: 10px;
-  c*lor: #1f3a5f;
-  font-size: 16px;
- *font-weight: bold;
-  line-height: *.6;
+.calc-result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #eff6ff;
+  border-radius: 12px;
+  color: #1f3a5f;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.6;
 }
+
+/* 일반 계산기 */
 
 .calc-display {
-  text-alig*: right;
-  font-size: 24px !import*nt;
+  width: 100%;
+  height: 65px;
+  margin-bottom: 30px;
+  padding: 15px;
+  text-align: right;
+  font-size: 28px !important;
   font-weight: bold;
-  backgro*nd: white;
+  background: white;
   color: #1e293b;
 }
 
-.c*lc-keypad {
+/* 기능 버튼 */
+
+.calc-function-row {
   display: grid;
-  gri*-template-columns: repeat(4, minma*(0, 1fr));
-  gap: 8px;
-  margin-to*: 15px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
 }
 
-.calc-keypad button {
- *min-width: 0;
+/* 숫자와 연산자 분리 */
+
+.calc-main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.calc-number-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.calc-operator-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* 계산기 버튼 공통 */
+
+.calc-function-row button,
+.calc-number-grid button,
+.calc-operator-grid button {
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
   margin: 0;
-  paddi*g: 14px 4px;
-  background: #e2e8f0*
+  padding: 10px 4px;
+  border: none;
+  border-radius: 12px;
+  background: #e2e8f0;
   color: #1e293b;
-  font-size: 17*x;
+  font-size: 22px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-.calc-k*ypad button.operator {
-  backgroun*: #dbeafe;
+/* 숫자 버튼 */
+
+.calc-number-grid button {
+  background: white;
+  border: 1px solid #cbd5e1;
+}
+
+/* 연산자 버튼 */
+
+.calc-operator-grid .operator {
+  background: #dbeafe;
   color: #1d4ed8;
 }
 
-.c*lc-keypad button.clear {
-  backgro*nd: #fee2e2;
+/* 초기화 버튼 */
+
+.calc-function-row .clear {
+  background: #fee2e2;
   color: #b91c1c;
 }
 
-*calc-keypad button.equals {
-  grid*column: span 2;
-  background: #256*eb;
+/* 계산 결과 버튼 */
+
+.calc-number-grid .equals {
+  background: #2563eb;
   color: white;
 }
 
-.calc-keypa* button:hover {
-  filter: brightne*s(0.95);
-}
+/* 모바일 */
 
-@media (max-width: 600*x) {
-  .calculator-grid {
-    grid*template-columns: 1fr;
+@media (max-width: 600px) {
+
+  .calculator-card {
+    padding: 18px 12px;
   }
+
+  .calculator-card h3 {
+    font-size: 20px;
+  }
+
+  .calc-main-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .calc-number-grid,
+  .calc-operator-grid,
+  .calc-function-row {
+    gap: 8px;
+  }
+
+  .calc-function-row button,
+  .calc-number-grid button,
+  .calc-operator-grid button {
+    min-height: 52px;
+    font-size: 18px;
+    padding: 8px 2px;
+  }
+
+  .calc-display {
+    font-size: 24px !important;
+  }
+
 }
 </style>
 </head>
@@ -685,50 +768,68 @@ canvas {
 
     </div>
 
-    <!-- 일반 계산기 -->
+<!-- 일반 계산기 -->
 
-    <div class="calculator-card">
+<div class="calculator-card">
 
-      <h3>🧮 일반 계산기</h3>
+  <h3>🧮 일반 계산기</h3>
 
-      <input
-        type="text"
-        id="calcDisplay"
-        class="calc-display"
-        value="0"
-        readonly
-        aria-label="계산 결과"
-      >
+  <!-- 계산 결과 표시 -->
+  <input
+    type="text"
+    id="calcDisplay"
+    class="calc-display"
+    value="0"
+    readonly
+    aria-label="계산 결과"
+  >
 
-      <div class="calc-keypad">
+  <!-- 기능 버튼 -->
+  <div class="calc-function-row">
 
-        <button type="button" data-calc="C" class="clear">C</button>
-        <button type="button" data-calc="back">⌫</button>
-        <button type="button" data-calc="%" class="operator">%</button>
-        <button type="button" data-calc="/" class="operator">÷</button>
+    <button type="button" data-calc="C" class="clear">C</button>
+    <button type="button" data-calc="back">⌫</button>
+    <button type="button" data-calc="%">%</button>
 
-        <button type="button" data-calc="7">7</button>
-        <button type="button" data-calc="8">8</button>
-        <button type="button" data-calc="9">9</button>
-        <button type="button" data-calc="*" class="operator">×</button>
+  </div>
 
-        <button type="button" data-calc="4">4</button>
-        <button type="button" data-calc="5">5</button>
-        <button type="button" data-calc="6">6</button>
-        <button type="button" data-calc="-" class="operator">−</button>
+  <!-- 숫자와 연산자 영역 -->
+  <div class="calc-main-layout">
 
-        <button type="button" data-calc="1">1</button>
-        <button type="button" data-calc="2">2</button>
-        <button type="button" data-calc="3">3</button>
-        <button type="button" data-calc="+" class="operator">+</button>
+    <!-- 숫자 버튼 -->
+    <div class="calc-number-grid">
 
-        <button type="button" data-calc="0">0</button>
-        <button type="button" data-calc=".">.</button>
-        <button type="button" data-calc="=" class="equals">=</button>
+      <button type="button" data-calc="7">7</button>
+      <button type="button" data-calc="8">8</button>
+      <button type="button" data-calc="9">9</button>
 
-      </div>
+      <button type="button" data-calc="4">4</button>
+      <button type="button" data-calc="5">5</button>
+      <button type="button" data-calc="6">6</button>
+
+      <button type="button" data-calc="1">1</button>
+      <button type="button" data-calc="2">2</button>
+      <button type="button" data-calc="3">3</button>
+
+      <button type="button" data-calc="0">0</button>
+      <button type="button" data-calc=".">.</button>
+      <button type="button" data-calc="=" class="equals">=</button>
 
     </div>
+
+    <!-- 연산자 버튼 -->
+    <div class="calc-operator-grid">
+
+      <button type="button" data-calc="/" class="operator">÷</button>
+      <button type="button" data-calc="*" class="operator">×</button>
+      <button type="button" data-calc="-" class="operator">−</button>
+      <button type="button" data-calc="+" class="operator">+</button>
+
+    </div>
+
+  </div>
+
+</div>
 
   </div>
 
