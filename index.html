@@ -7,659 +7,445 @@
 
 <style>
 :root {
-  --navy: #1f3a5f;
-  --blue: #2563eb;
-  --gray: #64748b;
-  --border: #e2e8f0;
-  --light: #f8fafc;
+  --navy:#1f3a5f;
+  --blue:#2563eb;
+  --gray:#64748b;
+  --border:#e2e8f0;
+  --light:#f8fafc;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
 body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  font-family: "Malgun Gothic", Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  margin:0;
+  padding:20px;
+  min-height:100vh;
+  font-family:"Malgun Gothic",Arial,sans-serif;
+  background:#f1f5f9;
+  color:#1e293b;
 }
-
 .container {
-  width: 100%;
-  max-width: 900px;
-  margin: auto;
-  padding: 30px;
-  background: white;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0,0,0,.08);
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  padding:30px;
+  background:white;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
 }
-
-.header {
-  margin-bottom: 25px;
-}
-
-h1 {
-  color: var(--navy);
-  font-size: 28px;
-  margin: 8px 0;
-}
-
-h2 {
-  color: var(--navy);
-  font-size: 21px;
-  margin-top: 0;
-}
-
-.subtitle {
-  color: var(--gray);
-  line-height: 1.7;
-}
+.header { margin-bottom:25px; }
+h1 { color:var(--navy);font-size:28px;margin:8px 0; }
+h2 { color:var(--navy);font-size:21px;margin-top:0; }
+.subtitle { color:var(--gray);line-height:1.7; }
 
 button {
-  border: none;
-  border-radius: 10px;
-  padding: 13px 20px;
-  margin: 5px;
-  font-size: 16px;
-  cursor: pointer;
-  font-family: inherit;
+  border:none;
+  border-radius:10px;
+  padding:13px 20px;
+  margin:5px;
+  font-size:16px;
+  cursor:pointer;
+  font-family:inherit;
 }
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
+button:disabled { opacity:.5;cursor:not-allowed; }
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #f59e0b;
-  outline-offset: 3px;
+  outline:3px solid #f59e0b;
+  outline-offset:3px;
 }
-
-.start-section {
-  margin: 25px 0;
-  padding: 30px 20px;
-  background: #eff6ff;
-  border-radius: 15px;
-}
-
-.start-btn {
-  background: var(--blue);
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
-  padding: 16px 35px;
-}
-
-.start-btn:hover {
-  background: #1d4ed8;
-}
-
-.menu-section,
-.recent-section {
-  margin-top: 25px;
-  padding: 25px;
-  background: var(--light);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-}
-
-.menu-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 20px;
-  text-align: left;
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px;
-  background: white;
-  border: 1px solid #dbe3ee;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.menu-item input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--blue);
-}
-
-.reset-btn {
-  margin-top: 20px;
-  background: var(--gray);
-  color: white;
-  font-weight: bold;
-}
-
-.reset-btn:hover {
-  background: #475569;
-}
-
-.recent-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.recent-item {
-  background: white;
-  border: 1px solid #dbe3ee;
-  border-radius: 10px;
-  padding: 14px;
-  font-weight: bold;
-  color: var(--navy);
-}
-
-.recent-empty {
-  grid-column: 1 / -1;
-  color: var(--gray);
-}
-
-.info {
-  margin-top: 25px;
-  padding: 20px;
-  background: #eff6ff;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.roulette-container {
-  max-width: 650px;
-}
-
-.wheel-box {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  margin: 25px auto;
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.pointer {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 35px;
-  color: var(--blue);
-  z-index: 10;
-}
-
-#result {
-  font-size: 25px;
-  font-weight: bold;
-  margin: 20px 0;
-  min-height: 40px;
-  color: var(--navy);
-}
-
-.spin-btn {
-  background: var(--blue);
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  padding: 15px 35px;
-}
-
-.spin-btn:hover:not(:disabled) {
-  background: #1d4ed8;
-}
-
-.map-section {
-  margin-top: 35px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
-}
-
-.map-section h2 {
-  font-size: 23px;
-}
-
-.map-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.map-buttons a {
-  display: inline-block;
-  padding: 15px 25px;
-  border-radius: 12px;
-  color: white;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.naver {
-  background: #03c75a;
-}
-
-.google {
-  background: #4285f4;
-}
-
-.map-buttons a:hover {
-  opacity: .85;
-}
-
-.back-section {
-  margin-top: 35px;
-}
-
-.back-btn {
-  background: #e2e8f0;
-  color: #334155;
-  font-weight: bold;
-}
-
-.footer {
-  margin-top: 35px;
-  padding-top: 15px;
-  border-top: 1px solid var(--border);
-  color: var(--gray);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 10px;
-  }
-
-  .container {
-    padding: 20px 15px;
-  }
-
-  h1 {
-    font-size: 24px;
-  }
-
-  .menu-list,
-  .recent-list {
-    grid-template-columns: 1fr;
-  }
-
-  .wheel-box {
-    max-width: 310px;
-  }
-
-  #result {
-    font-size: 21px;
-  }
-
-  .map-section h2 {
-    font-size: 20px;
-  }
-
-  .map-buttons a {
-    font-size: 16px;
-    padding: 13px 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-  }
-}
-  /* 내 위치 입력 영역 */
-
-.location-section {
-  max-width: 420px;
-  margin: 20px auto;
-  text-align: left;
-}
-
-.location-section label {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  color: #1f3a5f;
-}
-
-.location-section input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 16px;
-  font-family: inherit;
-}
-
-.location-section input:focus {
-  outline: 2px solid #2563eb;
-  border-color: #2563eb;
-}
-  
-  /* =====================================
-   음식 종류 선택 영역
-===================================== */
-
-.category-section {
-  width: 100%;
-  max-width: 650px;
-  margin: 25px auto;
-}
-
-/* 어제 먹은 메뉴와 동일한 2열 배치 */
-
-.category-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  text-align: left;
-}
-
-/* 기존 메뉴 제외 체크박스 디자인 적용 */
-
-.category-list .menu-item {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  gap: 8px;
-  padding: 14px;
-
-  background: white;
-  border: 1px solid #dbe3ee;
-  border-radius: 10px;
-
-  color: #1f3a5f;
-  font-size: 15px;
-  font-weight: normal;
-
-  cursor: pointer;
-}
-
-/* 체크박스 */
-
-.category-list .menu-item input {
-  width: 18px;
-  height: 18px;
-
-  margin: 0;
-  accent-color: #2563eb;
-}
-
-/* 룰렛 시작 버튼과 간격 */
-
-.start-section .start-btn {
-  margin-top: 10px;
-}
-
-/* 모바일 */
-
-@media (max-width: 600px) {
-
-  .category-list {
-    grid-template-columns: 1fr;
-  }
-
-}
-  /* =====================================
-   첫 페이지 박스 순서 변경
-===================================== */
-
-/* 첫 페이지를 세로 배치 */
 
 #homePage {
-  display: flex;
-  flex-direction: column;
+  display:flex;
+  flex-direction:column;
+}
+#homePage .header { order:1; }
+#homePage .recent-section { order:2; }
+#homePage .menu-section { order:3; }
+#homePage .start-section { order:4; }
+#homePage .info { order:5; }
+#homePage .footer { order:6; }
+
+.start-section {
+  margin:25px 0;
+  padding:30px 20px;
+  background:#eff6ff;
+  border-radius:15px;
+}
+.start-btn {
+  background:var(--blue);
+  color:white;
+  font-size:20px;
+  font-weight:bold;
+  padding:16px 35px;
+}
+.start-btn:hover { background:#1d4ed8; }
+
+.menu-section,.recent-section {
+  margin-top:25px;
+  padding:25px;
+  background:var(--light);
+  border:1px solid var(--border);
+  border-radius:15px;
 }
 
-/* 상단 제목 */
+.menu-list,.category-list,.recent-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:20px 0;
+  text-align:left;
+}
+.menu-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:14px;
+  background:white;
+  border:1px solid #dbe3ee;
+  border-radius:10px;
+  cursor:pointer;
+}
+.menu-item input {
+  width:18px;
+  height:18px;
+  margin:0;
+  accent-color:var(--blue);
+}
+.category-section {
+  width:100%;
+  max-width:650px;
+  margin:25px auto;
+}
+.category-list .menu-item {
+  color:var(--navy);
+  font-size:15px;
+}
+.category-note {
+  color:#64748b;
+  font-size:13px;
+  line-height:1.6;
+}
+.reset-btn {
+  margin-top:20px;
+  background:var(--gray);
+  color:white;
+  font-weight:bold;
+}
+.reset-btn:hover { background:#475569; }
 
-#homePage .header {
-  order: 1;
+.recent-item {
+  background:white;
+  border:1px solid #dbe3ee;
+  border-radius:10px;
+  padding:14px;
+  font-weight:bold;
+  color:var(--navy);
+  text-align:center;
+}
+.recent-empty {
+  grid-column:1/-1;
+  text-align:center;
+  color:var(--gray);
+}
+.info {
+  margin-top:25px;
+  padding:20px;
+  background:#eff6ff;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.9;
+}
+.roulette-container { max-width:650px; }
+.wheel-box {
+  position:relative;
+  width:100%;
+  max-width:420px;
+  margin:25px auto;
+}
+canvas {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.pointer {
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:35px;
+  color:var(--blue);
+  z-index:10;
+}
+#result {
+  font-size:25px;
+  font-weight:bold;
+  margin:20px 0;
+  min-height:40px;
+  color:var(--navy);
+}
+.spin-btn {
+  background:var(--blue);
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  padding:15px 35px;
+}
+.spin-btn:hover:not(:disabled) {
+  background:#1d4ed8;
+}
+.map-section {
+  margin-top:35px;
+  padding-top:25px;
+  border-top:1px solid var(--border);
+}
+.map-buttons {
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+.map-buttons a {
+  display:inline-block;
+  padding:15px 25px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+}
+.naver { background:#03c75a; }
+.naver:hover { background:#02a84c; }
+
+.location-section {
+  max-width:420px;
+  margin:20px auto;
+  text-align:left;
+}
+.location-section label {
+  display:block;
+  margin-bottom:10px;
+  font-size:16px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.location-section input {
+  width:100%;
+  padding:15px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  font-size:16px;
+  font-family:inherit;
+}
+.back-section { margin-top:35px; }
+.back-btn {
+  background:#e2e8f0;
+  color:#334155;
+  font-weight:bold;
+}
+.footer {
+  margin-top:35px;
+  padding-top:15px;
+  border-top:1px solid var(--border);
+  color:var(--gray);
+  font-size:13px;
+  line-height:1.7;
+}
+.status-message {
+  color:#b45309;
+  font-size:14px;
+  min-height:20px;
 }
 
-/* 1. 최근에 먹은 메뉴 */
-
-#homePage .recent-section {
-  order: 2;
+#roulettePage.blank-mode {
+  background:#fffaf2;
 }
+.blank-mode .pointer { color:#ea580c; }
+.blank-mode #result { color:#c2410c; }
 
-/* 2. 어제 먹은 메뉴 선택 */
-
-#homePage .menu-section {
-  order: 3;
-}
-
-/* 3. 오늘의 저녁 메뉴 정하기 */
-
-#homePage .start-section {
-  order: 4;
-}
-
-/* 4. 이용 안내 */
-
-#homePage .info {
-  order: 5;
-}
-
-/* 하단 */
-
-#homePage .footer {
-  order: 6;
+@media(max-width:600px) {
+  body { padding:10px; }
+  .container { padding:20px 15px; }
+  h1 { font-size:24px; }
+  .menu-list,.recent-list,.category-list {
+    grid-template-columns:1fr;
+  }
+  .wheel-box { max-width:340px; }
+  #result { font-size:21px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ==========================================
-     첫 번째 페이지: 메뉴 관리
-========================================== -->
+<!-- 첫 번째 페이지 -->
 
 <main id="homePage" class="container">
 
-  <header class="header">
-    <h1>🍽️ 오늘 뭐 먹지?</h1>
-    <p class="subtitle">
-      오늘의 저녁 메뉴를 결정해 보세요!<br>
-      먹고 싶지 않은 메뉴는 제외할 수 있습니다.
-    </p>
+<header class="header">
+  <h1>🍽️ 오늘 뭐 먹지?</h1>
+  <p class="subtitle">
+    오늘의 저녁 메뉴를 결정해 보세요!<br>
+    먹고 싶지 않은 메뉴는 제외할 수 있습니다.
+  </p>
+</header>
 
-  </header>
+<!-- 최근 메뉴 -->
 
-  <!-- 오늘의 저녁 메뉴 정하기 -->
+<section class="recent-section">
+  <h2>🍽️ 최근에 먹은 메뉴 5개</h2>
+  <p class="subtitle">
+    룰렛에서 선택된 음식이 자동 기록됩니다.
+  </p>
+
+  <div id="recentList" class="recent-list"></div>
+
+  <button id="clearRecentBtn"
+          class="reset-btn"
+          type="button">
+    🔄 최근 기록 초기화
+  </button>
+</section>
+
+<!-- 메뉴 제외 -->
+
+<section class="menu-section">
+  <h2>🚫 어제 먹은 메뉴 선택</h2>
+  <p class="subtitle">
+    선택한 메뉴는 룰렛에서 제외됩니다.
+  </p>
+
+  <div id="excludeList" class="menu-list"></div>
+
+  <button id="resetBtn"
+          class="reset-btn"
+          type="button">
+    🔄 제외 목록 초기화
+  </button>
+</section>
+
+<!-- 메뉴 종류 선택 -->
 
 <section class="start-section">
 
   <h2>🎡 오늘의 저녁 메뉴 정하기</h2>
 
   <p class="subtitle">
-    메뉴를 설정한 후 룰렛을 돌려보세요.
+    음식 종류를 선택한 후 룰렛을 돌려보세요.
   </p>
 
-  <!-- 음식 종류 선택 -->
-
   <div class="category-section">
-
     <div class="category-list">
 
       <label class="menu-item">
-        <input type="checkbox"
-               name="category"
-               value="한식">
-        한식
+        <input type="checkbox" name="category" value="한식">
+        🇰🇷 한식
       </label>
 
       <label class="menu-item">
-        <input type="checkbox"
-               name="category"
-               value="양식">
-        양식
+        <input type="checkbox" name="category" value="양식">
+        🍝 양식
       </label>
 
       <label class="menu-item">
-        <input type="checkbox"
-               name="category"
-               value="중식">
-        중식
+        <input type="checkbox" name="category" value="중식">
+        🥟 중식
       </label>
 
       <label class="menu-item">
-        <input type="checkbox"
-               name="category"
-               value="일식">
-        일식
+        <input type="checkbox" name="category" value="일식">
+        🍣 일식
       </label>
 
       <label class="menu-item">
-        <input type="checkbox"
-               name="category"
-               value="전체"
-               checked>
-        전체
+        <input type="checkbox" name="category" value="전체" checked>
+        🎯 전체
       </label>
 
       <label class="menu-item">
-        <input type="checkbox"
-               name="category"
-               value="공백">
-        공백
+        <input type="checkbox" name="category" value="공백">
+        🟠 공백
       </label>
 
     </div>
-
   </div>
 
-  <!-- 룰렛 시작 버튼 -->
+  <p class="category-note">
+    선택한 종류에서 20개 메뉴를 무작위로 구성합니다.<br>
+    공백을 선택하면 특별한 주황색 룰렛이 나타납니다.
+  </p>
 
-  <button
-    id="goRouletteBtn"
-    class="start-btn"
-    type="button">
-
+  <button id="goRouletteBtn"
+          class="start-btn"
+          type="button">
     🎡 룰렛 시작하기
-
   </button>
+
+  <p id="categoryStatus"
+     class="status-message"
+     aria-live="polite"></p>
 
 </section>
 
-  <section class="menu-section">
-    <h2>🚫 어제 먹은 메뉴 선택</h2>
-    <p class="subtitle">
-      선택한 메뉴는 룰렛에서 제외됩니다.
-    </p>
+<section class="info">
+  📌 <strong>이용 안내</strong>
+  <br><br>
+  1. 최근 먹은 메뉴를 확인하세요.<br>
+  2. 제외할 메뉴를 선택하세요.<br>
+  3. 음식 종류를 선택하세요.<br>
+  4. 룰렛을 돌려 메뉴를 결정하세요.<br>
+  5. 내 위치를 입력하고 네이버 지도에서 맛집을 검색하세요.
+  <br><br>
+  설정과 최근 기록은 브라우저에 저장됩니다.
+</section>
 
-    <div id="excludeList" class="menu-list"></div>
-
-    <button
-      id="resetBtn"
-      class="reset-btn"
-      type="button">
-      🔄 제외 목록 초기화
-    </button>
-  </section>
-
-  <section class="recent-section">
-    <h2>🍽️ 최근에 먹은 메뉴 5개</h2>
-    <p class="subtitle">
-      룰렛에서 선택된 음식이 자동 기록됩니다.
-    </p>
-
-    <div id="recentList" class="recent-list"></div>
-
-    <button
-      id="clearRecentBtn"
-      class="reset-btn"
-      type="button">
-      🔄 최근 기록 초기화
-    </button>
-  </section>
-
-  <section class="info">
-    📌 <strong>이용 안내</strong>
-    <br><br>
-    1. 어제 먹은 메뉴를 선택하세요.<br>
-    2. 선택한 메뉴는 룰렛에서 제외됩니다.<br>
-    3. 룰렛 시작하기 버튼을 누르세요.<br>
-    4. 당첨된 메뉴의 주변 맛집을 검색하세요.
-    <br><br>
-    메뉴 설정과 최근 기록은 브라우저에 자동 저장됩니다.
-  </section>
-
-  <footer class="footer">
-    Dinner Roulette<br>
-    GitHub Pages · Azure Static Web Apps
-  </footer>
+<footer class="footer">
+  Dinner Roulette<br>
+  GitHub Pages · Azure Static Web Apps
+</footer>
 
 </main>
 
 
-<!-- ==========================================
-     두 번째 페이지: 룰렛 및 맛집 검색
-========================================== -->
+<!-- 두 번째 페이지 -->
 
-<main
-  id="roulettePage"
-  class="container roulette-container"
-  hidden>
+<main id="roulettePage"
+      class="container roulette-container"
+      hidden>
 
-  <header class="header">
-    <h1>🎡 오늘 뭐 먹지?</h1>
-    <p class="subtitle">
-      룰렛을 돌려 오늘의 저녁 메뉴를 결정하세요!
-    </p>
-  </header>
+<header id="rouletteHeader" class="header">
+  <h1>🎡 오늘 뭐 먹지?</h1>
+  <p class="subtitle" id="rouletteSubtitle">
+    룰렛을 돌려 오늘의 저녁 메뉴를 결정하세요!
+  </p>
+</header>
 
-  <section class="roulette-section">
+<section class="roulette-section">
 
-    <div class="wheel-box">
-      <div class="pointer">▼</div>
+  <div class="wheel-box">
+    <div class="pointer">▼</div>
 
-      <canvas
-        id="wheel"
-        width="500"
-        height="500"
-        role="img"
-        aria-label="저녁 메뉴 룰렛">
-      </canvas>
-    </div>
+    <canvas id="wheel"
+            width="500"
+            height="500"
+            role="img"
+            aria-label="저녁 메뉴 룰렛"></canvas>
+  </div>
 
-    <div id="result" aria-live="polite">
-      🎯 오늘의 저녁 메뉴는?
-    </div>
+  <div id="result" aria-live="polite">
+    🎯 오늘의 저녁 메뉴는?
+  </div>
 
-    <button
-      id="spinBtn"
-      class="spin-btn"
-      type="button">
-      🎡 룰렛 돌리기
-    </button>
+  <button id="spinBtn"
+          class="spin-btn"
+          type="button">
+    🎡 룰렛 돌리기
+  </button>
 
-  </section>
+</section>
 
-  <!-- 내 주변 맛집 검색 -->
+<!-- 내 주변 맛집 -->
 
-<section class="map-section">
+<section id="mapSection" class="map-section">
 
   <h2>📍 내 주변 맛집</h2>
 
@@ -667,57 +453,47 @@ canvas {
     당첨된 메뉴를 지도에서 검색해 보세요!
   </p>
 
-  <!-- 위치 입력 -->
   <div class="location-section">
 
     <label for="locationInput">
       📍 내 위치 입력
     </label>
 
-    <input
-      type="text"
-      id="locationInput"
-      placeholder="예: 광주광역시 서구 치평동"
-      maxlength="100"
-      autocomplete="street-address"
-    >
+    <input id="locationInput"
+           type="text"
+           placeholder="예: 광주광역시 서구 치평동"
+           maxlength="100"
+           autocomplete="street-address">
 
   </div>
 
-  <!-- 네이버 지도 -->
-  <div
-    id="mapButtons"
-    class="map-buttons"
-    hidden>
+  <div id="mapButtons"
+       class="map-buttons"
+       hidden>
 
-    <a
-      id="naverMap"
-      class="naver"
-      href="#"
-      target="_blank"
-      rel="noopener noreferrer">
-
+    <a id="naverMap"
+       class="naver"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
       🟢 네이버 지도
-
     </a>
 
   </div>
 
 </section>
 
-  <section class="back-section">
-    <button
-      id="goHomeBtn"
-      class="back-btn"
-      type="button">
-      🏠 메뉴 관리로 돌아가기
-    </button>
-  </section>
+<section class="back-section">
+  <button id="goHomeBtn"
+          class="back-btn"
+          type="button">
+    🏠 메뉴 관리로 돌아가기
+  </button>
+</section>
 
-  <footer class="footer">
-    Dinner Roulette<br>
-    GitHub Pages · Azure Static Web Apps
-  </footer>
+<footer id="rouletteFooter" class="footer">
+  Dinner Roulette
+</footer>
 
 </main>
 
@@ -726,37 +502,87 @@ canvas {
 "use strict";
 
 /* ==========================================
-   1. 기본 메뉴 데이터
+   1. 음식 종류별 메뉴 20개
 ========================================== */
 
-const menus = [
-  { name: "피자", emoji: "🍕" },
-  { name: "치킨", emoji: "🍗" },
-  { name: "마라탕", emoji: "🍲" },
-  { name: "탕수육", emoji: "🥢" },
-  { name: "햄버거", emoji: "🍔" },
-  { name: "샌드위치", emoji: "🥪" },
-  { name: "초밥", emoji: "🍣" },
-  { name: "삼겹살", emoji: "🥓" },
-  { name: "라멘", emoji: "🍜" },
-  { name: "파스타", emoji: "🍝" }
+const menuData = {
+
+  "한식": [
+    "김치찌개","된장찌개","순두부찌개","부대찌개",
+    "제육볶음","삼겹살","불고기","비빔밥",
+    "갈비탕","설렁탕","육개장","감자탕",
+    "뼈해장국","닭갈비","찜닭","삼계탕",
+    "냉면","칼국수","국밥","족발"
+  ],
+
+  "양식": [
+    "피자","파스타","햄버거","샌드위치",
+    "스테이크","리조또","라자냐","그라탱",
+    "오믈렛","필라프","크림수프","토마토수프",
+    "바비큐","치킨","샐러드","핫도그",
+    "타코","퀘사디아","브런치","수제버거"
+  ],
+
+  "중식": [
+    "짜장면","짬뽕","탕수육","마라탕",
+    "마라샹궈","볶음밥","양장피","유산슬",
+    "깐풍기","라조기","고추잡채","마파두부",
+    "동파육","꿔바로우","딤섬","군만두",
+    "우육면","탄탄면","훠궈","잡채밥"
+  ],
+
+  "일식": [
+    "초밥","라멘","돈가스","우동",
+    "소바","규동","가츠동","오야코동",
+    "텐동","카레라이스","오코노미야키","타코야키",
+    "야키소바","샤브샤브","스키야키","사시미",
+    "장어덮밥","가라아게","나베","돈코츠라멘"
+  ]
+
+};
+
+/* ==========================================
+   2. 기존 메뉴 및 이모지
+========================================== */
+
+const emojiMap = {
+  "피자":"🍕",
+  "치킨":"🍗",
+  "마라탕":"🍲",
+  "탕수육":"🥢",
+  "햄버거":"🍔",
+  "샌드위치":"🥪",
+  "초밥":"🍣",
+  "삼겹살":"🥓",
+  "라멘":"🍜",
+  "파스타":"🍝",
+  "김치찌개":"🍲",
+  "된장찌개":"🥘",
+  "제육볶음":"🍖",
+  "비빔밥":"🍚",
+  "짜장면":"🍜",
+  "짬뽕":"🍜",
+  "돈가스":"🍛",
+  "떡볶이":"🍢",
+  "족발":"🍖"
+};
+
+function getEmoji(name) {
+  return emojiMap[name] || "🍽️";
+}
+
+const allMenus = [
+  ...new Set(Object.values(menuData).flat())
 ];
 
-const colors = [
-  "#ffb86b",
-  "#f47c7c",
-  "#9c8df0",
-  "#6ec8bc",
-  "#75a9ef",
-  "#f4cb68",
-  "#ff99c8",
-  "#a8dadc",
-  "#cdb4db",
-  "#ffc8a2"
+const originalMenus = [
+  "피자","치킨","마라탕","탕수육",
+  "햄버거","샌드위치","초밥","삼겹살",
+  "라멘","파스타"
 ];
 
 /* ==========================================
-   2. HTML 요소
+   3. 화면 요소
 ========================================== */
 
 const homePage = document.getElementById("homePage");
@@ -771,112 +597,72 @@ const resetBtn = document.getElementById("resetBtn");
 const recentList = document.getElementById("recentList");
 const clearRecentBtn = document.getElementById("clearRecentBtn");
 
+const categoryStatus = document.getElementById("categoryStatus");
+
 const canvas = document.getElementById("wheel");
 const ctx = canvas.getContext("2d");
 
 const spinBtn = document.getElementById("spinBtn");
 const result = document.getElementById("result");
 
+const mapSection = document.getElementById("mapSection");
 const mapButtons = document.getElementById("mapButtons");
 const naverMap = document.getElementById("naverMap");
 
+const locationInput = document.getElementById("locationInput");
+
+const rouletteHeader = document.getElementById("rouletteHeader");
+const rouletteFooter = document.getElementById("rouletteFooter");
+
 /* ==========================================
-   3. 데이터 저장
+   4. 데이터 저장
 ========================================== */
 
 const storageKey = "dinnerRouletteExcluded";
 const recentStorageKey = "dinnerRecentMenusV2";
+const locationStorageKey = "dinnerRouletteLocation";
 
 function readStorage(key) {
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(key) || "[]"
-    );
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
 
-    if (!Array.isArray(saved)) {
-      return [];
-    }
+    if (!Array.isArray(data)) return [];
 
-    return saved.filter(name =>
-      menus.some(menu => menu.name === name)
-    );
-
-  } catch (error) {
+    return data.filter(name => allMenus.includes(name));
+  } catch {
     return [];
   }
 }
 
-function saveStorage(key, data) {
+function saveStorage(key, value) {
   try {
-    localStorage.setItem(
-      key,
-      JSON.stringify(data)
-    );
-  } catch (error) {
-    console.warn("데이터 저장 실패", error);
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch(error) {
+    console.warn("저장 실패",error);
   }
 }
 
 let excluded = [...new Set(readStorage(storageKey))];
+let recentHistory = readStorage(recentStorageKey).slice(0,5);
 
-let recentHistory =
-  readStorage(recentStorageKey).slice(0, 5);
-
-/* ==========================================
-   4. 메뉴 제외 기능
-========================================== */
-
-function getAvailableMenus() {
-  return menus.filter(menu =>
-    !excluded.includes(menu.name)
-  );
+try {
+  locationInput.value =
+    localStorage.getItem(locationStorageKey) || "";
+} catch {
+  locationInput.value = "";
 }
 
-function renderExcludeList() {
-  excludeList.innerHTML = "";
-
-  menus.forEach(menu => {
-    const label = document.createElement("label");
-    label.className = "menu-item";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = menu.name;
-    checkbox.checked = excluded.includes(menu.name);
-
-    checkbox.addEventListener("change", () => {
-      if (checkbox.checked) {
-        if (!excluded.includes(menu.name)) {
-          excluded.push(menu.name);
-        }
-      } else {
-        excluded = excluded.filter(
-          name => name !== menu.name
-        );
-      }
-
-      saveStorage(storageKey, excluded);
-    });
-
-    label.appendChild(checkbox);
-    label.appendChild(
-      document.createTextNode(
-        menu.emoji + " " + menu.name
-      )
+locationInput.addEventListener("input", () => {
+  try {
+    localStorage.setItem(
+      locationStorageKey,
+      locationInput.value.trim()
     );
-
-    excludeList.appendChild(label);
-  });
-}
-
-resetBtn.addEventListener("click", () => {
-  excluded = [];
-  saveStorage(storageKey, excluded);
-  renderExcludeList();
+  } catch {}
 });
 
 /* ==========================================
-   5. 최근 먹은 메뉴
+   5. 최근 메뉴 기록
 ========================================== */
 
 function renderRecentHistory() {
@@ -890,170 +676,267 @@ function renderRecentHistory() {
     return;
   }
 
-  recentHistory.forEach((name, index) => {
-    const menu = menus.find(
-      item => item.name === name
-    );
-
-    if (!menu) return;
-
+  recentHistory.forEach((name,index) => {
     const card = document.createElement("div");
     card.className = "recent-item";
-
     card.textContent =
-      (index + 1) + ". " +
-      menu.emoji + " " +
-      menu.name;
-
+      `${index+1}. ${getEmoji(name)} ${name}`;
     recentList.appendChild(card);
   });
 }
 
-function addRecentHistory(menuName) {
-  recentHistory.unshift(menuName);
-  recentHistory = recentHistory.slice(0, 5);
+function addRecentHistory(name) {
+  recentHistory.unshift(name);
+  recentHistory = recentHistory.slice(0,5);
 
-  saveStorage(recentStorageKey, recentHistory);
+  saveStorage(recentStorageKey,recentHistory);
   renderRecentHistory();
 }
 
-clearRecentBtn.addEventListener("click", () => {
+clearRecentBtn.addEventListener("click",() => {
   recentHistory = [];
-  saveStorage(recentStorageKey, recentHistory);
+  saveStorage(recentStorageKey,recentHistory);
   renderRecentHistory();
 });
 
 /* ==========================================
-   6. 페이지 전환
+   6. 메뉴 제외
 ========================================== */
 
-function showPage(page) {
-  if (spinning) return;
+function renderExcludeList() {
+  excludeList.innerHTML = "";
 
-  const isRoulette = page === "roulette";
+  originalMenus.forEach(name => {
+    const label = document.createElement("label");
+    label.className = "menu-item";
 
-  homePage.hidden = isRoulette;
-  roulettePage.hidden = !isRoulette;
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = excluded.includes(name);
 
-  if (isRoulette) {
-    angle = 0;
+    checkbox.addEventListener("change",() => {
+      if (checkbox.checked) {
+        if (!excluded.includes(name)) excluded.push(name);
+      } else {
+        excluded = excluded.filter(item => item !== name);
+      }
 
-    result.textContent = "🎯 오늘의 저녁 메뉴는?";
-    spinBtn.textContent = "🎡 룰렛 돌리기";
-    mapButtons.hidden = true;
+      saveStorage(storageKey,excluded);
+    });
 
-    drawWheel();
-  } else {
-    renderExcludeList();
-    renderRecentHistory();
+    label.appendChild(checkbox);
+    label.append(
+      document.createTextNode(`${getEmoji(name)} ${name}`)
+    );
+
+    excludeList.appendChild(label);
+  });
+}
+
+resetBtn.addEventListener("click",() => {
+  excluded = [];
+  saveStorage(storageKey,excluded);
+  renderExcludeList();
+});
+
+/* ==========================================
+   7. 종류 선택
+========================================== */
+
+const categoryInputs = [
+  ...document.querySelectorAll('input[name="category"]')
+];
+
+function getSelectedCategories() {
+  return categoryInputs
+    .filter(input => input.checked)
+    .map(input => input.value);
+}
+
+categoryInputs.forEach(input => {
+  input.addEventListener("change",() => {
+
+    if (!input.checked) return;
+
+    if (input.value === "전체" ||
+        input.value === "공백") {
+
+      categoryInputs.forEach(other => {
+        if (other !== input) other.checked = false;
+      });
+
+    } else {
+
+      categoryInputs.forEach(other => {
+        if (other.value === "전체" ||
+            other.value === "공백") {
+          other.checked = false;
+        }
+      });
+
+    }
+
+    categoryStatus.textContent = "";
+  });
+});
+
+/* ==========================================
+   8. 무작위 메뉴 20개 생성
+========================================== */
+
+function shuffle(array) {
+  const result = [...array];
+
+  for (let i=result.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [result[i],result[j]] = [result[j],result[i]];
   }
 
-  window.scrollTo(0, 0);
+  return result;
 }
 
-goRouletteBtn.addEventListener("click", () => {
-  showPage("roulette");
-});
+function createRandomMenus() {
+  const selected = getSelectedCategories();
 
-goHomeBtn.addEventListener("click", () => {
-  showPage("home");
-});
+  if (selected.includes("공백")) {
+    return ["밥 묵으라!!"];
+  }
+
+  let pool = [];
+
+  if (selected.includes("전체")) {
+    pool = allMenus;
+  } else {
+    selected.forEach(category => {
+      if (menuData[category]) {
+        pool.push(...menuData[category]);
+      }
+    });
+  }
+
+  pool = [...new Set(pool)];
+
+  pool = pool.filter(name => !excluded.includes(name));
+
+  if (pool.length === 0) return [];
+
+  let resultMenus = shuffle(pool).slice(0,20);
+
+  while (resultMenus.length < 20) {
+    const randomName =
+      pool[Math.floor(Math.random()*pool.length)];
+
+    resultMenus.push(randomName);
+  }
+
+  return shuffle(resultMenus);
+}
 
 /* ==========================================
-   7. 룰렛 그리기
+   9. 룰렛 설정
 ========================================== */
 
-const TAU = Math.PI * 2;
+const TAU = Math.PI*2;
 
 let angle = 0;
 let spinning = false;
+let blankMode = false;
+
+let wheelMenus = [];
+let selectedMenuName = "";
+
+const colors = [
+  "#ffb86b","#f47c7c","#9c8df0","#6ec8bc",
+  "#75a9ef","#f4cb68","#ff99c8","#a8dadc",
+  "#cdb4db","#ffc8a2","#f9a8d4","#86efac",
+  "#93c5fd","#fcd34d","#c4b5fd","#fdba74",
+  "#67e8f9","#bef264","#fda4af","#d8b4fe"
+];
+
+/* ==========================================
+   10. 룰렛 그리기
+========================================== */
 
 function drawWheel() {
-  const available = getAvailableMenus();
+  ctx.clearRect(0,0,500,500);
 
-  ctx.clearRect(0, 0, 500, 500);
+  if (blankMode) {
+    ctx.beginPath();
+    ctx.arc(250,250,230,0,TAU);
+    ctx.fillStyle = "#f97316";
+    ctx.fill();
 
-  if (available.length === 0) {
-    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = "#ea580c";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
-    ctx.font = "bold 22px sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 38px sans-serif";
+    ctx.fillText("밥 묵으라!!",250,250);
 
-    ctx.fillText(
-      "선택 가능한 메뉴가 없습니다",
-      250,
-      250
-    );
-
-    spinBtn.disabled = true;
     return;
   }
 
-  spinBtn.disabled = spinning;
+  if (wheelMenus.length === 0) {
+    ctx.fillStyle = "#64748b";
+    ctx.textAlign = "center";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText("선택 가능한 메뉴가 없습니다",250,250);
+    return;
+  }
 
-  const slice = TAU / available.length;
+  const slice = TAU/wheelMenus.length;
 
-  available.forEach((menu, index) => {
+  wheelMenus.forEach((name,index) => {
     const start =
-      angle +
-      index * slice -
-      Math.PI / 2 -
-      slice / 2;
+      angle + index*slice - Math.PI/2 - slice/2;
 
-    const middle = start + slice / 2;
+    const middle = start + slice/2;
 
     ctx.beginPath();
-    ctx.moveTo(250, 250);
-
-    ctx.arc(
-      250,
-      250,
-      230,
-      start,
-      start + slice
-    );
-
+    ctx.moveTo(250,250);
+    ctx.arc(250,250,230,start,start+slice);
     ctx.closePath();
 
-    const colorIndex = menus.findIndex(
-      item => item.name === menu.name
-    );
-
-    ctx.fillStyle = colors[colorIndex];
+    ctx.fillStyle = colors[index%colors.length];
     ctx.fill();
 
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 2;
     ctx.stroke();
 
-    const x = 250 + 150 * Math.cos(middle);
-    const y = 250 + 150 * Math.sin(middle);
+    const x = 250+165*Math.cos(middle);
+    const y = 250+165*Math.sin(middle);
 
     ctx.save();
-    ctx.translate(x, y);
+    ctx.translate(x,y);
+
+    ctx.rotate(middle+Math.PI/2);
+
     ctx.textAlign = "center";
     ctx.fillStyle = "#18263d";
 
-    ctx.font = "27px sans-serif";
-    ctx.fillText(menu.emoji, 0, -8);
+    ctx.font = "20px sans-serif";
+    ctx.fillText(getEmoji(name),0,-6);
 
-    ctx.font = "bold 16px sans-serif";
-    ctx.fillText(menu.name, 0, 20);
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText(name,0,12);
 
     ctx.restore();
   });
 
   ctx.beginPath();
-  ctx.arc(250, 250, 27, 0, TAU);
-
-  ctx.fillStyle = "#ffffff";
+  ctx.arc(250,250,24,0,TAU);
+  ctx.fillStyle = "white";
   ctx.fill();
-
   ctx.strokeStyle = "#cbd5e1";
   ctx.stroke();
 }
 
 /* ==========================================
-   8. 룰렛 효과음
+   11. 효과음
 ========================================== */
 
 let audioContext = null;
@@ -1062,13 +945,12 @@ let rollingGain = null;
 
 function getAudioContext() {
   if (!audioContext) {
-    const AudioContextClass =
-      window.AudioContext ||
-      window.webkitAudioContext;
+    const AudioClass =
+      window.AudioContext || window.webkitAudioContext;
 
-    if (!AudioContextClass) return null;
+    if (!AudioClass) return null;
 
-    audioContext = new AudioContextClass();
+    audioContext = new AudioClass();
   }
 
   return audioContext;
@@ -1079,7 +961,7 @@ function startRollingSound() {
   if (!audio) return;
 
   if (audio.state === "suspended") {
-    audio.resume().catch(() => {});
+    audio.resume().catch(()=>{});
   }
 
   rollingOscillator = audio.createOscillator();
@@ -1087,7 +969,6 @@ function startRollingSound() {
 
   rollingOscillator.type = "sawtooth";
   rollingOscillator.frequency.value = 65;
-
   rollingGain.gain.value = 0.025;
 
   rollingOscillator.connect(rollingGain);
@@ -1098,9 +979,7 @@ function startRollingSound() {
 
 function stopRollingSound() {
   if (rollingOscillator) {
-    try {
-      rollingOscillator.stop();
-    } catch (error) {}
+    try { rollingOscillator.stop(); } catch {}
 
     rollingOscillator.disconnect();
     rollingOscillator = null;
@@ -1124,18 +1003,16 @@ function playDingSound() {
 
   const now = audio.currentTime;
 
-  gain.gain.setValueAtTime(0.15, now);
-
+  gain.gain.setValueAtTime(0.15,now);
   gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    now + 0.8
+    0.001,now+0.8
   );
 
   oscillator.connect(gain);
   gain.connect(audio.destination);
 
   oscillator.start(now);
-  oscillator.stop(now + 0.8);
+  oscillator.stop(now+0.8);
 
   oscillator.onended = () => {
     oscillator.disconnect();
@@ -1144,55 +1021,15 @@ function playDingSound() {
 }
 
 /* ==========================================
-   내 위치 + 당첨 메뉴 네이버 지도 검색
+   12. 네이버 지도
 ========================================== */
 
-const locationInput =
-  document.getElementById("locationInput");
-
-const locationStorageKey =
-  "dinnerRouletteLocation";
-
-/* 저장된 위치 불러오기 */
-
-try {
-  locationInput.value =
-    localStorage.getItem(locationStorageKey) || "";
-} catch (error) {
-  locationInput.value = "";
-}
-
-/* 입력 위치 자동 저장 */
-
-locationInput.addEventListener("input", () => {
-
-  try {
-    localStorage.setItem(
-      locationStorageKey,
-      locationInput.value.trim()
-    );
-  } catch (error) {
-    console.warn("위치 저장 실패", error);
-  }
-
-});
-
-/* 지도 검색 링크 생성 */
-
-let selectedMenuName = "";
-
 function updateMapLinks(menuName) {
-
   selectedMenuName = menuName;
-
   mapButtons.hidden = false;
-
 }
 
-/* 네이버 지도 버튼 클릭 */
-
-naverMap.addEventListener("click", (event) => {
-
+naverMap.addEventListener("click",event => {
   if (!selectedMenuName) {
     event.preventDefault();
     alert("먼저 룰렛을 돌려주세요.");
@@ -1209,29 +1046,98 @@ naverMap.addEventListener("click", (event) => {
   }
 
   const query =
-    location + " " + selectedMenuName + " 맛집";
-
-  const encoded = encodeURIComponent(query);
+    `${location} ${selectedMenuName} 맛집`;
 
   naverMap.href =
-    "https://map.naver.com/p/search/" + encoded;
-
+    "https://map.naver.com/p/search/" +
+    encodeURIComponent(query);
 });
 
 /* ==========================================
-   10. 룰렛 회전
+   13. 페이지 전환
+========================================== */
+
+function showPage(page) {
+  if (spinning) return;
+
+  const isRoulette = page === "roulette";
+
+  homePage.hidden = isRoulette;
+  roulettePage.hidden = !isRoulette;
+
+  if (isRoulette) {
+    angle = 0;
+    selectedMenuName = "";
+
+    const selected = getSelectedCategories();
+
+    blankMode = selected.includes("공백");
+
+    wheelMenus = createRandomMenus();
+
+    roulettePage.classList.toggle(
+      "blank-mode",blankMode
+    );
+
+    rouletteHeader.hidden = blankMode;
+    rouletteFooter.hidden = blankMode;
+    mapSection.hidden = blankMode;
+
+    mapButtons.hidden = true;
+
+    result.textContent = blankMode
+      ? "🟠 밥 묵으라!!"
+      : "🎯 오늘의 저녁 메뉴는?";
+
+    spinBtn.textContent = blankMode
+      ? "🟠 룰렛 돌리기"
+      : "🎡 룰렛 돌리기";
+
+    spinBtn.disabled =
+      wheelMenus.length === 0;
+
+    drawWheel();
+
+  } else {
+    renderExcludeList();
+    renderRecentHistory();
+  }
+
+  window.scrollTo(0,0);
+}
+
+goRouletteBtn.addEventListener("click",() => {
+  const selected = getSelectedCategories();
+
+  if (selected.length === 0) {
+    categoryStatus.textContent =
+      "⚠️ 음식 종류를 하나 이상 선택해 주세요.";
+    return;
+  }
+
+  const available = createRandomMenus();
+
+  if (available.length === 0) {
+    categoryStatus.textContent =
+      "⚠️ 선택 가능한 메뉴가 없습니다. 제외 목록을 확인하세요.";
+    return;
+  }
+
+  categoryStatus.textContent = "";
+  showPage("roulette");
+});
+
+goHomeBtn.addEventListener("click",() => {
+  showPage("home");
+});
+
+/* ==========================================
+   14. 룰렛 회전
 ========================================== */
 
 function spinWheel() {
   if (spinning) return;
-
-  const available = getAvailableMenus();
-
-  if (available.length === 0) {
-    result.textContent =
-      "⚠️ 선택 가능한 메뉴가 없습니다.";
-    return;
-  }
+  if (wheelMenus.length === 0) return;
 
   spinning = true;
 
@@ -1239,25 +1145,26 @@ function spinWheel() {
   goHomeBtn.disabled = true;
 
   mapButtons.hidden = true;
-  result.textContent = "🎡 구르르르...";
+
+  result.textContent = blankMode
+    ? "🟠 밥 묵으라!!"
+    : "🎡 구르르르...";
 
   startRollingSound();
 
-  const selectedIndex = Math.floor(
-    Math.random() * available.length
-  );
+  const selectedIndex =
+    Math.floor(Math.random()*wheelMenus.length);
 
-  const slice = TAU / available.length;
+  const slice = TAU/wheelMenus.length;
 
   const current =
-    ((angle % TAU) + TAU) % TAU;
+    ((angle%TAU)+TAU)%TAU;
 
   const desired =
-    (TAU - selectedIndex * slice) % TAU;
+    (TAU-selectedIndex*slice)%TAU;
 
   const delta =
-    ((desired - current + TAU) % TAU) +
-    TAU * 5;
+    ((desired-current+TAU)%TAU)+TAU*5;
 
   const startAngle = angle;
   const duration = 4200;
@@ -1265,18 +1172,17 @@ function spinWheel() {
 
   function animate(now) {
     const progress = Math.min(
-      1,
-      (now - startTime) / duration
+      1,(now-startTime)/duration
     );
 
     const eased =
-      1 - Math.pow(1 - progress, 4);
+      1-Math.pow(1-progress,4);
 
-    angle = startAngle + delta * eased;
+    angle = startAngle+delta*eased;
 
     drawWheel();
 
-    if (progress < 1) {
+    if (progress<1) {
       requestAnimationFrame(animate);
     } else {
       angle = desired;
@@ -1285,19 +1191,19 @@ function spinWheel() {
       stopRollingSound();
       playDingSound();
 
-      const selectedMenu =
-        available[selectedIndex];
+      if (blankMode) {
+        result.textContent = "🟠 밥 묵으라!!";
+      } else {
+        const selectedMenu =
+          wheelMenus[selectedIndex];
 
-      addRecentHistory(selectedMenu.name);
+        addRecentHistory(selectedMenu);
 
-      result.textContent =
-        "🎉 오늘은 " +
-        selectedMenu.emoji +
-        " " +
-        selectedMenu.name +
-        "!";
+        result.textContent =
+          `🎉 오늘은 ${getEmoji(selectedMenu)} ${selectedMenu}!`;
 
-      updateMapLinks(selectedMenu.name);
+        updateMapLinks(selectedMenu);
+      }
 
       spinning = false;
 
@@ -1311,37 +1217,32 @@ function spinWheel() {
   requestAnimationFrame(animate);
 }
 
-spinBtn.addEventListener("click", spinWheel);
+spinBtn.addEventListener("click",spinWheel);
 
 /* ==========================================
-   11. 다른 탭 데이터 동기화
+   15. 다른 탭 데이터 동기화
 ========================================== */
 
-window.addEventListener("storage", event => {
+window.addEventListener("storage",event => {
   if (event.key === storageKey) {
-    if (spinning) return;
-
     excluded = [...new Set(readStorage(storageKey))];
-
     renderExcludeList();
-
-    angle = 0;
-    result.textContent = "🎯 오늘의 저녁 메뉴는?";
-    mapButtons.hidden = true;
-
-    drawWheel();
   }
 
   if (event.key === recentStorageKey) {
     recentHistory =
-      readStorage(recentStorageKey).slice(0, 5);
+      readStorage(recentStorageKey).slice(0,5);
 
     renderRecentHistory();
+  }
+
+  if (event.key === locationStorageKey) {
+    locationInput.value = event.newValue || "";
   }
 });
 
 /* ==========================================
-   12. 최초 실행
+   16. 최초 실행
 ========================================== */
 
 renderExcludeList();
@@ -1349,6 +1250,5 @@ renderRecentHistory();
 drawWheel();
 
 </script>
-
 </body>
 </html>
