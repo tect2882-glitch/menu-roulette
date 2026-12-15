@@ -454,37 +454,30 @@ canvas {
 
   <section class="map-section">
 
-    <h2>📍 광주상공회의소 주변 맛집</h2>
+    <h2>📍 내 주변 맛집</h2>
 
     <p class="subtitle">
       당첨된 메뉴를 지도에서 검색해 보세요!
     </p>
 
     <div
-      id="mapButtons"
-      class="map-buttons"
-      hidden>
+  id="mapButtons"
+  class="map-buttons"
+  hidden>
 
-      <a
-        id="naverMap"
-        class="naver"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer">
-        🟢 네이버 지도
-      </a>
+  <a
+    id="naverMap"
+    class="naver"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer">
 
-      <a
-        id="googleMap"
-        class="google"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer">
-        🌐 구글 지도
-      </a>
+    🟢 네이버 지도
 
-    </div>
+  </a>
 
+</div>
+    
   </section>
 
   <section class="back-section">
@@ -561,7 +554,6 @@ const result = document.getElementById("result");
 
 const mapButtons = document.getElementById("mapButtons");
 const naverMap = document.getElementById("naverMap");
-const googleMap = document.getElementById("googleMap");
 
 /* ==========================================
    3. 데이터 저장
@@ -927,26 +919,20 @@ function playDingSound() {
 }
 
 /* ==========================================
-   9. 지도 검색
+   네이버 지도 검색
 ========================================== */
 
 function updateMapLinks(menuName) {
-  const query =
-    "광주상공회의소 근처 " +
-    menuName +
-    " 맛집";
+
+  const query = menuName + " 맛집";
 
   const encoded = encodeURIComponent(query);
 
   naverMap.href =
-    "https://map.naver.com/p/search/" +
-    encoded;
-
-  googleMap.href =
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encoded;
+    "https://map.naver.com/p/search/" + encoded;
 
   mapButtons.hidden = false;
+
 }
 
 /* ==========================================
