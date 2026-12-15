@@ -272,6 +272,19 @@ canvas {
   .wheel-box { max-width:340px; }
   #result { font-size:21px; }
 }
+  /* 네이버 지도 및 주변 맛집 찾기 버튼 */
+
+.map-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 180px;
+  min-height: 54px;
+
+  text-align: center;
+}
+  
 </style>
 </head>
 
@@ -467,19 +480,37 @@ canvas {
 
   </div>
 
-  <div id="mapButtons"
-       class="map-buttons"
-       hidden>
+ <!-- 지도 검색 버튼 -->
 
-    <a id="naverMap"
-       class="naver"
-       href="#"
-       target="_blank"
-       rel="noopener noreferrer">
-      🟢 네이버 지도
-    </a>
+<div id="mapButtons"
+     class="map-buttons"
+     hidden>
 
-  </div>
+  <!-- 기존 네이버 지도 버튼 -->
+
+  <a id="naverMap"
+     class="naver"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    🟢 네이버 지도
+
+  </a>
+
+  <!-- 새로 추가하는 주변 맛집 찾기 버튼 -->
+
+  <a id="nearbyMap"
+     class="naver"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    📍 주변 맛집 찾기
+
+  </a>
+
+</div>
 
 </section>
 
@@ -608,7 +639,8 @@ const result = document.getElementById("result");
 const mapSection = document.getElementById("mapSection");
 const mapButtons = document.getElementById("mapButtons");
 const naverMap = document.getElementById("naverMap");
-
+const nearbyMap = document.getElementById("nearbyMap");
+  
 const locationInput = document.getElementById("locationInput");
 
 const rouletteHeader = document.getElementById("rouletteHeader");
@@ -1035,7 +1067,34 @@ naverMap.addEventListener("click",event => {
     alert("먼저 룰렛을 돌려주세요.");
     return;
   }
+/* ==========================================
+   주변 맛집 찾기
+========================================== */
 
+nearbyMap.addEventListener("click", event => {
+
+  const location = locationInput.value.trim();
+
+  if (!location) {
+
+    event.preventDefault();
+
+    alert("내 위치를 입력해 주세요.");
+
+    locationInput.focus();
+
+    return;
+  }
+
+  const query = location + " 주변 맛집";
+
+  const encoded = encodeURIComponent(query);
+
+  nearbyMap.href =
+    "https://map.naver.com/p/search/" + encoded;
+
+});
+  
   const location = locationInput.value.trim();
 
   if (!location) {
