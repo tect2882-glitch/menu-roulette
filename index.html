@@ -421,6 +421,52 @@ canvas {
   }
 
 }
+  /* =====================================
+   첫 페이지 박스 순서 변경
+===================================== */
+
+/* 첫 페이지를 세로 배치 */
+
+#homePage {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 제목 */
+
+#homePage .header {
+  order: 1;
+}
+
+/* 1. 최근에 먹은 메뉴 */
+
+#homePage .recent-section {
+  order: 2;
+}
+
+/* 2. 어제 먹은 메뉴 선택 */
+
+#homePage .menu-section {
+  order: 3;
+}
+
+/* 3. 오늘의 저녁 메뉴 정하기 */
+
+#homePage .start-section {
+  order: 4;
+}
+
+/* 4. 이용 안내 */
+
+#homePage .info {
+  order: 5;
+}
+
+/* 하단 */
+
+#homePage .footer {
+  order: 6;
+}
 </style>
 </head>
 
