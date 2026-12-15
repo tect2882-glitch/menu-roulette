@@ -1313,14 +1313,16 @@ body {
   <h3>🧮 일반 계산기</h3>
 
   <!-- 계산 결과 표시 -->
-  <input
-    type="text"
-    id="calcDisplay"
-    class="calc-display"
-    value="0"
-    readonly
-    aria-label="계산 결과"
-  >
+<input
+  type="text"
+  id="calcDisplay"
+  class="calc-display"
+  value="0"
+  inputmode="decimal"
+  autocomplete="off"
+  spellcheck="false"
+  aria-label="계산기 숫자 입력"
+>
 
   <!-- 기능 버튼 -->
   <div class="calc-function-row">
@@ -2537,6 +2539,106 @@ calcButtons.forEach(button => {
 /* 최초 계산기 표시 */
 
 updateCalcDisplay();
+  /* ==========================================
+   일반 계산기 키보드 입력 기능
+========================================== */
+
+/* 직접 입력한 숫자 반영 */
+
+calcDisplay.addEventListener("input", () => {
+
+  let value = calcDisplay.value;
+
+  /* 숫자, 소수점, 음수 기호만 허용 */
+
+  value = value.replace(/[^0-9.\-]/g, "");
+
+  /* 음수 기호는 맨 앞에만 허용 */
+
+  const isNegative = value.startsWith("-");
+
+  value = value.replace(/-/g, "");
+
+  if (isNegative) {
+    value = "-" + value;
+  }
+
+  /* 소수점 중복 방지 */
+
+  const parts = value.split(".");
+
+  if (parts.length > 2) {
+    value = parts[0] + "." + parts.slice(1).join("");
+  }
+
+  /* 빈 값 처리 */
+
+  if (value === "") {
+    calcCurrent = "0";
+    return;
+  }
+
+  calcCurrent = value;
+
+  calcNewNumber = false;
+
+  calcDisplay.value = value;
+
+});
+
+
+/* ==========================================
+   키보드 단축키
+========================================== */
+
+calcDisplay.addEventListener("keydown", event => {
+
+  /* Enter: 계산 */
+
+  if (event.key === "Enter") {
+
+    event.preventDefault();
+
+    handleCalculator("=");
+
+    return;
+  }
+
+  /* Esc: 초기화 */
+
+  if (event.key === "Escape") {
+
+    event.preventDefault();
+
+    handleCalculator("C");
+
+    return;
+  }
+
+  /* 연산자 입력 */
+
+  if (["+", "-", "*", "/"].includes(event.key)) {
+
+    /* 맨 앞의 음수 입력은 허용 */
+
+    if (
+      event.key === "-" &&
+      calcDisplay.selectionStart === 0 &&
+      calcCurrent === "0"
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    handleCalculator(event.key);
+
+    return;
+  }
+
+});
+
+  
   /* ==========================================
    19. 서울 경복궁 날씨 및 디지털 시계
 ========================================== */
