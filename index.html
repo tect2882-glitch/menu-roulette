@@ -23,15 +23,19 @@ body {
   background:#f1f5f9;
   color:#1e293b;
 }
+/* 전체 페이지 배경 투명화 */
+
 .container {
-  width:100%;
-  max-width:900px;
-  margin:auto;
-  padding:30px;
-  background:white;
-  border-radius:20px;
-  text-align:center;
-  box-shadow:0 8px 25px rgba(0,0,0,.08);
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 30px;
+
+  background: transparent;
+  border-radius: 20px;
+
+  text-align: center;
+  box-shadow: none;
 }
 .header { margin-bottom:25px; }
 h1 { color:var(--navy);font-size:28px;margin:8px 0; }
@@ -521,6 +525,7 @@ body {
 
   top: 20px;
   right: 25px;
+  z-index: 5;
 
   width: 210px;
   min-height: 75px;
@@ -836,6 +841,138 @@ body {
   .weather-snow,
   .weather-lightning {
     display: none;
+  }
+
+}
+  /* =====================================
+   날씨 애니메이션이 보이는 카드형 디자인
+===================================== */
+
+/* 페이지 상단 제목 박스 */
+
+#homePage .header,
+#roulettePage .header {
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  padding: 30px 20px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+/* 최근 메뉴 박스 */
+
+.recent-section {
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  padding: 25px;
+  margin-top: 25px;
+}
+
+/* 오늘의 메뉴 정하기 박스 */
+
+.start-section {
+  background: rgba(239, 246, 255, 0.96);
+
+  border: 1px solid #bfdbfe;
+  border-radius: 18px;
+
+  padding: 30px 20px;
+  margin-top: 25px;
+}
+
+/* 이용 안내 박스 */
+
+.info {
+  background: rgba(239, 246, 255, 0.96);
+
+  border: 1px solid #bfdbfe;
+  border-radius: 18px;
+
+  padding: 25px;
+  margin-top: 25px;
+}
+
+/* 룰렛 전용 박스 */
+
+.roulette-section {
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  padding: 30px 20px;
+  margin-top: 25px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+/* 내 주변 맛집 박스 */
+
+.map-section {
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  padding: 30px 20px;
+  margin-top: 25px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+/* 식사비 계산기 영역 */
+
+.calculator-section {
+  background: rgba(255, 255, 255, 0.96);
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  padding: 30px 20px;
+  margin-top: 25px;
+}
+
+/* 각 박스 사이에 날씨 배경 노출 */
+
+#homePage > section,
+#roulettePage > section {
+  margin-bottom: 25px;
+}
+
+/* 하단 문구 */
+
+.footer {
+  background: transparent;
+  border-top: none;
+
+  padding: 20px 0;
+
+  color: #475569;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+  .container {
+    padding: 15px 10px;
+  }
+
+  #homePage .header,
+  #roulettePage .header {
+    padding: 25px 15px;
+  }
+
+  .roulette-section,
+  .map-section,
+  .calculator-section {
+    padding: 20px 12px;
   }
 
 }
