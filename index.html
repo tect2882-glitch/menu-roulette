@@ -404,6 +404,71 @@ canvas {
   }
 
 }
+  /* =====================================
+   음식 종류 선택 영역
+===================================== */
+
+.category-section {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+/* 어제 먹은 메뉴와 동일한 2열 배치 */
+
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+
+/* 기존 메뉴 제외 체크박스 디자인 적용 */
+
+.category-list .menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 8px;
+  padding: 14px;
+
+  background: white;
+  border: 1px solid #dbe3ee;
+  border-radius: 10px;
+
+  color: #1f3a5f;
+  font-size: 15px;
+  font-weight: normal;
+
+  cursor: pointer;
+}
+
+/* 체크박스 */
+
+.category-list .menu-item input {
+  width: 18px;
+  height: 18px;
+
+  margin: 0;
+  accent-color: #2563eb;
+}
+
+/* 룰렛 시작 버튼과 간격 */
+
+.start-section .start-btn {
+  margin-top: 10px;
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+
+  .category-list {
+    grid-template-columns: 1fr;
+  }
+
+}
 </style>
 </head>
 
@@ -462,18 +527,81 @@ canvas {
 </div>
   </header>
 
-  <section class="start-section">
-    <h2>🎡 오늘의 저녁 메뉴 정하기</h2>
-    <p class="subtitle">
-      메뉴를 설정한 후 룰렛을 돌려보세요.
-    </p>
-    <button
-      id="goRouletteBtn"
-      class="start-btn"
-      type="button">
-      🎡 룰렛 시작하기
-    </button>
-  </section>
+  <!-- 오늘의 저녁 메뉴 정하기 -->
+
+<section class="start-section">
+
+  <h2>🎡 오늘의 저녁 메뉴 정하기</h2>
+
+  <p class="subtitle">
+    메뉴를 설정한 후 룰렛을 돌려보세요.
+  </p>
+
+  <!-- 음식 종류 선택 -->
+
+  <div class="category-section">
+
+    <div class="category-list">
+
+      <label class="menu-item">
+        <input type="checkbox"
+               name="category"
+               value="한식">
+        한식
+      </label>
+
+      <label class="menu-item">
+        <input type="checkbox"
+               name="category"
+               value="양식">
+        양식
+      </label>
+
+      <label class="menu-item">
+        <input type="checkbox"
+               name="category"
+               value="중식">
+        중식
+      </label>
+
+      <label class="menu-item">
+        <input type="checkbox"
+               name="category"
+               value="일식">
+        일식
+      </label>
+
+      <label class="menu-item">
+        <input type="checkbox"
+               name="category"
+               value="전체"
+               checked>
+        전체
+      </label>
+
+      <label class="menu-item">
+        <input type="checkbox"
+               name="category"
+               value="공백">
+        공백
+      </label>
+
+    </div>
+
+  </div>
+
+  <!-- 룰렛 시작 버튼 -->
+
+  <button
+    id="goRouletteBtn"
+    class="start-btn"
+    type="button">
+
+    🎡 룰렛 시작하기
+
+  </button>
+
+</section>
 
   <section class="menu-section">
     <h2>🚫 어제 먹은 메뉴 선택</h2>
