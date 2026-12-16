@@ -1170,13 +1170,15 @@ z-index: 5;
         🎯 전체
       </label>
 
-<button
-  id="blankModeBtn"
-  class="blank-mode-btn"
-  type="button"
-  aria-pressed="false">
-  🟠 공백
-</button>
+<label class="menu-item">
+  <input
+    type="checkbox"
+    id="blankModeBtn"
+    name="noEat"
+    value="안 먹어"
+  >
+  🚫 안 먹어
+</label>
 
     </div>
   </div>
@@ -1695,7 +1697,7 @@ function getSelectedCategories() {
 
   // 공백 버튼이 선택된 경우
   if (
-    blankModeBtn.getAttribute("aria-pressed") === "true"
+   blankModeBtn.checked
   ) {
     return ["공백"];
   }
