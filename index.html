@@ -1048,25 +1048,7 @@ z-index: 5;
   }
 
 }
-  .blank-mode-btn {
-  width: 100%;
-  margin: 0;
-  padding: 14px;
-  background: #fff7ed;
-  color: #c2410c;
-  border: 2px solid #fb923c;
-  border-radius: 10px;
-  font-weight: bold;
-}
 
-.blank-mode-btn:hover {
-  background: #ffedd5;
-}
-
-.blank-mode-btn[aria-pressed="true"] {
-  background: #f97316;
-  color: white;
-}
 </style>
 </head>
 
@@ -1250,7 +1232,7 @@ z-index: 5;
 
 <header id="rouletteHeader" class="header">
   <h1>🎡 오늘 뭐 먹지?</h1>
-  <p class="subtitle" id="rouletteSubtitle">
+  <p class="subtitle">
     룰렛을 돌려 오늘의 저녁 메뉴를 결정하세요!
   </p>
 </header>
@@ -1922,8 +1904,6 @@ function drawWheel() {
 ========================================== */
 
 let audioContext = null;
-let rollingOscillator = null;
-let rollingGain = null;
 
 function getAudioContext() {
   if (!audioContext) {
@@ -1949,72 +1929,6 @@ function getAudioContext() {
 ========================================== */
 
 let rollingSoundTimer = null;
-
-/* 띵 소리 한 번 재생 */
-
-function playOvenDing() {
-
-  const audio = getAudioContext();
-
-  if (!audio) return;
-
-  const now = audio.currentTime;
-
-  /* 맑고 선명한 종소리 */
-
-  const frequencies = [
-    880,
-    1320,
-    1760
-  ];
-
-  const volumes = [
-    0.12,
-    0.045,
-    0.02
-  ];
-
-  frequencies.forEach((frequency, index) => {
-
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-
-    oscillator.type = "sine";
-
-    oscillator.frequency.setValueAtTime(
-      frequency,
-      now
-    );
-
-    gain.gain.setValueAtTime(
-      0.0001,
-      now
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      volumes[index],
-      now + 0.01
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      now + 0.55
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-
-    oscillator.start(now);
-    oscillator.stop(now + 0.56);
-
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      gain.disconnect();
-    };
-
-  });
-
-}
 
 
 /* ==========================================
@@ -2107,37 +2021,11 @@ function startRollingSound() {
 ========================================== */
 
 function stopRollingSound() {
-
   /* 반복 효과음 종료 */
-
   if (rollingSoundTimer !== null) {
-
     clearInterval(rollingSoundTimer);
-
     rollingSoundTimer = null;
-
   }
-
-  /* 기존 효과음 정리 */
-
-  if (rollingOscillator) {
-
-    try {
-      rollingOscillator.stop();
-    } catch (error) {}
-
-    rollingOscillator.disconnect();
-    rollingOscillator = null;
-
-  }
-
-  if (rollingGain) {
-
-    rollingGain.disconnect();
-    rollingGain = null;
-
-  }
-
 }
 
 function playDingSound() {
