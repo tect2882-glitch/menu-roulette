@@ -1185,8 +1185,7 @@ z-index: 5;
 
   <p class="category-note">
     선택한 종류에서 20개 메뉴를 무작위로 구성합니다.<br>
-    공백을 선택하면 특별한 주황색 룰렛이 나타납니다.
-  </p>
+    '안 먹어'를 선택하면 특별한 주황색 룰렛이 나타납니다.  </p>
 
   <button id="goRouletteBtn"
           class="start-btn"
@@ -1689,16 +1688,18 @@ const categoryInputs = [
   ...document.querySelectorAll('input[name="category"]')
 ];
 
-// 공백 버튼
+// ==========================================
+// 안 먹어 체크박스
+// ==========================================
 const blankModeBtn = document.getElementById("blankModeBtn");
 
+// ==========================================
 // 현재 선택된 음식 종류 확인
+// ==========================================
 function getSelectedCategories() {
 
-  // 공백 버튼이 선택된 경우
-  if (
-   blankModeBtn.checked
-  ) {
+  // 안 먹어 선택 시 특별한 룰렛 실행
+  if (blankModeBtn.checked) {
     return ["공백"];
   }
 
@@ -1709,46 +1710,31 @@ function getSelectedCategories() {
 }
 
 // ==========================================
-// 공백 버튼 클릭
+// 안 먹어 체크박스 선택
 // ==========================================
+blankModeBtn.addEventListener("change", () => {
 
-blankModeBtn.addEventListener("click", () => {
-
-  const active =
-    blankModeBtn.getAttribute("aria-pressed") === "true";
-
-  // 공백 버튼 선택 상태 변경
-  blankModeBtn.setAttribute(
-    "aria-pressed",
-    String(!active)
-  );
-
-  // 공백을 선택하면 다른 음식 종류 선택 해제
-  if (!active) {
-
+  // 안 먹어 선택 시 다른 음식 종류 해제
+  if (blankModeBtn.checked) {
     categoryInputs.forEach(input => {
       input.checked = false;
     });
-
   }
 
   categoryStatus.textContent = "";
-
 });
 
 // ==========================================
 // 일반 음식 종류 선택
 // ==========================================
-
 categoryInputs.forEach(input => {
 
   input.addEventListener("change", () => {
 
-    // 일반 음식 선택 시 공백 모드 해제
-    blankModeBtn.setAttribute(
-      "aria-pressed",
-      "false"
-    );
+    // 일반 음식 선택 시 안 먹어 해제
+    if (input.checked) {
+      blankModeBtn.checked = false;
+    }
 
     if (!input.checked) return;
 
@@ -1756,30 +1742,24 @@ categoryInputs.forEach(input => {
     if (input.value === "전체") {
 
       categoryInputs.forEach(other => {
-
         if (other !== input) {
           other.checked = false;
         }
-
       });
 
     } else {
 
       // 개별 음식 선택 시 전체 선택 해제
       categoryInputs.forEach(other => {
-
         if (other.value === "전체") {
           other.checked = false;
         }
-
       });
 
     }
 
     categoryStatus.textContent = "";
-
   });
-
 });
 
 /* ==========================================
