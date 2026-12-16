@@ -1048,6 +1048,25 @@ z-index: 5;
   }
 
 }
+  .blank-mode-btn {
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 2px solid #fb923c;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.blank-mode-btn:hover {
+  background: #ffedd5;
+}
+
+.blank-mode-btn[aria-pressed="true"] {
+  background: #f97316;
+  color: white;
+}
 </style>
 </head>
 
@@ -1151,10 +1170,13 @@ z-index: 5;
         🎯 전체
       </label>
 
-      <label class="menu-item">
-        <input type="checkbox" name="category" value="공백">
-        🟠 공백
-      </label>
+<button
+  id="blankModeBtn"
+  class="blank-mode-btn"
+  type="button"
+  aria-pressed="false">
+  🟠 공백
+</button>
 
     </div>
   </div>
@@ -1660,41 +1682,102 @@ clearRecentBtn.addEventListener("click",() => {
    7. 종류 선택
 ========================================== */
 
+// 음식 종류 체크박스
 const categoryInputs = [
   ...document.querySelectorAll('input[name="category"]')
 ];
 
+// 공백 버튼
+const blankModeBtn = document.getElementById("blankModeBtn");
+
+// 현재 선택된 음식 종류 확인
 function getSelectedCategories() {
+
+  // 공백 버튼이 선택된 경우
+  if (
+    blankModeBtn.getAttribute("aria-pressed") === "true"
+  ) {
+    return ["공백"];
+  }
+
+  // 일반 음식 종류 선택
   return categoryInputs
     .filter(input => input.checked)
     .map(input => input.value);
 }
 
+// ==========================================
+// 공백 버튼 클릭
+// ==========================================
+
+blankModeBtn.addEventListener("click", () => {
+
+  const active =
+    blankModeBtn.getAttribute("aria-pressed") === "true";
+
+  // 공백 버튼 선택 상태 변경
+  blankModeBtn.setAttribute(
+    "aria-pressed",
+    String(!active)
+  );
+
+  // 공백을 선택하면 다른 음식 종류 선택 해제
+  if (!active) {
+
+    categoryInputs.forEach(input => {
+      input.checked = false;
+    });
+
+  }
+
+  categoryStatus.textContent = "";
+
+});
+
+// ==========================================
+// 일반 음식 종류 선택
+// ==========================================
+
 categoryInputs.forEach(input => {
-  input.addEventListener("change",() => {
+
+  input.addEventListener("change", () => {
+
+    // 일반 음식 선택 시 공백 모드 해제
+    blankModeBtn.setAttribute(
+      "aria-pressed",
+      "false"
+    );
 
     if (!input.checked) return;
 
-    if (input.value === "전체" ||
-        input.value === "공백") {
+    // 전체 선택 시 다른 음식 종류 해제
+    if (input.value === "전체") {
 
       categoryInputs.forEach(other => {
-        if (other !== input) other.checked = false;
+
+        if (other !== input) {
+          other.checked = false;
+        }
+
       });
 
     } else {
 
+      // 개별 음식 선택 시 전체 선택 해제
       categoryInputs.forEach(other => {
-        if (other.value === "전체" ||
-            other.value === "공백") {
+
+        if (other.value === "전체") {
           other.checked = false;
         }
+
       });
 
     }
 
     categoryStatus.textContent = "";
+
   });
+
 });
 
 /* ==========================================
